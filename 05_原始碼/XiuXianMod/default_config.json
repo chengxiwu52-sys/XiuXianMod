@@ -1,0 +1,9 @@
+{
+    "Default": [
+        {
+            "Id": "TestMessage",
+            "Type": "TEXT",
+            "TextVal": "你好，修仙界！（P0 測試訊息・來自 default_config.json）"
+        }
+    ]
+}

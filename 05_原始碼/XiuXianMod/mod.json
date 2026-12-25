@@ -1,0 +1,10 @@
+{
+    "name": "XiuXianMod",
+    "author": "cheng",
+    "version": "1.0.0",
+    "description": "《世界盒子》修仙模組：靈根、境界、靈氣世界、天劫丹藥、法器與宗門。凡人可自發踏上仙途，開闢靈脈、引動靈氣潮汐、渡劫結丹，並讓王國演化為劍宗、丹宗、陣宗或魔宗；內含三語介面（繁中／簡中／英文）、自建修士與宗門面板、世界年表事件與修仙神力。需先安裝 NeoModLoader（NML）並開啟 Experimental Mode；適配 WorldBox 0.51.x。",
+    "iconPath": "icon.png",
+    "Dependencies": [],
+    "OptionalDependencies": [],
+    "IncompatibleWith": []
+}

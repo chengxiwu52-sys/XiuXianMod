@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!--
+        XiuXianMod
+        本 csproj 只用來「離線編譯檢查」與 IDE 開發用。
+        NML 實際載入時會自己在執行期編譯 Mods/XiuXianMod 內的 .cs 原始碼，不讀這個檔案。
+        WorldBox 安裝路徑可用 -p:WorldBoxDir="..." 覆蓋。
+        P1a 起：spike ①～④ 用 Harmony（0Harmony.dll，NML 內附），故新增 0Harmony 參考。
+    -->
+    <PropertyGroup>
+        <TargetFramework>net48</TargetFramework>
+        <LangVersion>11</LangVersion>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <OutputType>Library</OutputType>
+        <RootNamespace>XiuXianMod</RootNamespace>
+        <AssemblyName>XiuXianMod</AssemblyName>
+        <Version>0.1.0</Version>
+        <WorldBoxDir Condition="'$(WorldBoxDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\WorldBox</WorldBoxDir>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\StreamingAssets\mods\NML\Assembly-CSharp-Publicized.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="NeoModLoader">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\StreamingAssets\mods\NeoModLoader_memload.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="0Harmony">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\StreamingAssets\mods\NML\Assemblies\0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UI">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.UI.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <!-- P1a 起：修士面板用到 Text/Font/TextAnchor（TextRenderingModule）、側表存檔用 JsonUtility（JSONSerializeModule） -->
+        <Reference Include="UnityEngine.TextRenderingModule">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.JSONSerializeModule">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.JSONSerializeModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UIModule">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+</Project>

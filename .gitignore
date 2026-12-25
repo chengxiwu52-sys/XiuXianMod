@@ -1,0 +1,8 @@
+# Build outputs
+05_原始碼/XiuXianMod/bin/
+05_原始碼/XiuXianMod/obj/
+05_原始碼/XiuXianMod/.vs/
+06_發佈/_stage/
+# Local test / debug artifacts
+03_專案管理/實機日誌/
+*.tmp
