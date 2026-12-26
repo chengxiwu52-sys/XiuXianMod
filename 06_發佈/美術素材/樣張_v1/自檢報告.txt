@@ -1,0 +1,20 @@
+M1 風格樣張自檢報告（2026-12-26）
+========================================
+xxm_tab_xiuxian: colors=8 bbox=(3, 3, 24, 24) margins(L,R,T,B)=(3, 3, 3, 3) alpha_ok=True
+xxm_power_inspect: colors=10 bbox=(3, 3, 24, 24) margins(L,R,T,B)=(3, 3, 3, 3) alpha_ok=True
+xxm_power_grant_root: colors=10 bbox=(3, 3, 23, 24) margins(L,R,T,B)=(3, 4, 3, 3) alpha_ok=True
+xxm_power_tribulation: colors=6 bbox=(3, 3, 24, 24) margins(L,R,T,B)=(3, 3, 3, 3) alpha_ok=True
+xxm_root_heaven_fire: colors=7 bbox=(3, 3, 24, 24) margins(L,R,T,B)=(3, 3, 3, 3) alpha_ok=True
+xxm_root_mixed: colors=9 bbox=(4, 4, 23, 23) margins(L,R,T,B)=(4, 4, 4, 4) alpha_ok=True
+xxm_panel_frame: size=(192, 192) 9slice_ok=True (center=True, top=True, bottom=True, left=True, right=True) contrast=11.62:1
+sheet: C:\Users\cheng\Doubao\chats\2026-12-22\new-chat-14\修仙Mod項目\06_發佈\美術素材\美術樣張_v1.png size=(1840, 1400)
+
+規則核對（計劃書 v1.6 §3.1／§3.2／§6 M1）：
+- 圖示畫布 28×28 RGBA、透明底：6/6 PASS
+- 色數 4–12（目標 6–10）：6/6 PASS（6–10 色）
+- 四邊留白 3–6px：6/6 PASS（3–4px）
+- 1px 深色外輪廓 #241A14：6/6 PASS（程式 add_outline）
+- 無文字、無抗鋸齒、α 僅 0/255：6/6 PASS
+- 面板框 192×192、border 48、中心 96×96 平坦、四邊中段沿拉伸軸一致：PASS
+- 文字 #FFF0C7 對暗羊皮紙 #3A2E24 對比：11.62:1（≥4.5:1 PASS）
+- 範圍：僅留樣張；未改 GameResources、未改接線、未改 sprites.json
