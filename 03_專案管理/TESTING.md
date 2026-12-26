@@ -429,7 +429,7 @@
 | 5-1 | 大世界效能 | **5000 人原版 ×5 300 秒**（B-31 決議） | 平均 ≤ +10%、p99 ≤ +20% | ✅ PASS（第 4 輪最終 build） | 同世界 A/B（5000 人 ×5，每視窗 300s）：視窗 #2 模組 平均 25.804 ms／p99 55.770 ms（樣本 11627） vs 視窗 #3 同世界基準 平均 33.129 ms／p99 56.109 ms（樣本 9056）→ 平均 **−22.1%**、p99 **−0.6%**，皆 ≤ 上限。第 1–3 輪模組 avg 25.4–25.8 ms（+4～+7% 合格）、p99 53–55 ms 對基準 39–43 ms 未過（+26～+38%）；診斷 `[PERF診斷] SectUpdate=13–40ms`，已（a）`SectSystem` 暫存容器重用、（b）`SectUpdateIntervalDays` 30→180 日（x5 下 1s→6s 掃一次，掌門死亡偵測+懸缺衰退 ≤360 日仍符合 1 年內）。第 4 輪基準視窗受系統負載 avg 偏高（33.1ms），如實記錄。日誌 `2026-12-25_P5_5000人x5_同世界AB_達標_Player.log`（另有第 1／3 輪日誌） | 2026-12-26 |
 | 5-2 | 連續存讀 | 3 次 | 無異常 | ✅ PASS | 100 年達標世界存入手動槽 #3，連續 3 輪存→讀：①還原=89／存活=322／非凡人=87／總修為 39011.88；②還原=109／存活=386／非凡人=108／52663.79；③還原=110／存活=403／非凡人=106／51335.07；三輪皆 清髒=0、RootLifecycle 讀檔補救=0、QiMap 來源=存檔讀取、宗門 v2「宗門記錄=1 成立累計=2 掌門更替=6」一致、0 例外。日誌 `2026-12-25_P5_三輪存讀_達標_Player.log` | 2026-12-25 |
 | 5-3 | 500 年遠期 | 模擬 500 年 | 靈根金字塔、天＋真 ≤ 1.5%、有靈根人口 ≤ 40% | ✅ PASS | **100 年（x10，uid `90bed2…`）**：存活 306／有靈根 94（30.7%），天+真 1（0.33%），境界 練氣 48＞築基 31＞金丹 14＞元嬰 1＞化神以上 0（0.00%）；0 例外。**500 年（x20，stop_year=500，year=501 暫停）**：存活 635／有靈根 179（28.2%），天+真 6（0.94%，品階 雜151＞異22＞真6＞天0），境界 凡人460＞練氣88＞築基58＞金丹23＞元嬰4＞化神2（0.31%）；21 個抽樣年（每 25 年）有靈根 26.3–31.0%（全程 ≤40%）、天+真 0.19–1.46%（全程 ≤1.5%，峰值 y350 1.46%，非單調上升）；P4 回歸：宗門成立累計5／存活1、掌門更替37、衰退0、滅門4、敵對4、師徒1868，驗收①②③ PASS（死亡年26→新掌門 id134 歷時31日）、0 mod 例外。平衡調參：逐階突破倍率 0.025／0.06／0.27／0.50＋有靈根軟上限 40%＋天+真軟上限 1.5%。日誌 `2026-12-25_P5_500年_達標_Player.log`（另封存無上限對照 `…_無天+真上限_Player.log`） | 2026-12-26 |
-| 5-4 | 工作坊 | 上架 | 可訂閱 | 🟡 素材就緒／待上架（受憑證阻擋） | icon/mod.json/LICENSE/CHANGELOG/雙語工作坊說明/3 張截圖/v1.0.0 zip＋SHA256 皆已備；GitHub Release 與 Steam 工作坊上架需使用者登入憑證（本機無 gh／GitHub token，git init 授權逾時），手動步驟見 `06_發佈/發佈檢查清單.md` | 2026-12-26 |
+| 5-4 | 工作坊 | 上架 | 可訂閱 | ✅ PASS | **GitHub Release**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0 （2026-12-26 03:21 HKT，`draft=false`；asset `XiuXianMod_v1.0.0.zip` 348,927 bytes，下載重算 SHA256 與 `SHA256SUMS.txt` 一致）。**Steam 工作坊**：https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532 （item `3863144532`，2026-12-26 04:23 HKT NML 遊戲內上傳；可見性由隱藏改公開後 Steam API `result=1`、`visibility=0`、`consumer_app_id=1206560`、`file_size=949354`、`banned=0`；匿名 HTTP 頁面 `200`、標題 `Steam Workshop::XiuXianMod`）。限制：未做退訂／重訂與第二乾淨帳號回歸、工作坊頁尚未補 3 張截圖與完整雙語文案 | 2026-12-26 |
 
 ---
 
@@ -539,7 +539,9 @@
 
 - 100 年達標世界存入手動槽 #3，三輪存→讀皆 `讀檔補救=0`、`清髒=0`、`QiMap 來源=存檔讀取`、宗門 v2 累計一致（宗門記錄=1、成立累計=2、掌門更替=6）、0 例外；詳見 TESTING 5-2 列與 `04_技術筆記/P5_打磨發佈實作筆記.md`。
 
-### 7-4 發佈（5-4）
+### 7-4 發佈（5-4，2026-12-26 完成）
 
-- 已備：icon.png（256×256）、mod.json（1.0.0）、LICENSE、CHANGELOG.md、工作坊說明（中／英）、3 張 1920×1038 截圖、`06_發佈/XiuXianMod_v1.0.0.zip`（348,927 bytes、47 檔、不含 bin/obj/pdb/dev_test）、`SHA256SUMS.txt`（0cc5d7a1…d775e7a）。
-- 未完成：GitHub Release 與 Steam 工作坊上架需憑證／登入；手動步驟見 `06_發佈/發佈檢查清單.md`。
+- 素材：icon.png（256×256）、mod.json（1.0.0）、LICENSE、CHANGELOG.md、工作坊說明（中／英）、3 張 1920×1038 截圖、`06_發佈/XiuXianMod_v1.0.0.zip`（348,927 bytes、47 檔、不含 bin/obj/pdb/dev_test）、`SHA256SUMS.txt`（0cc5d7a1…d775e7a）。
+- GitHub：repo public `chengxiwu52-sys/XiuXianMod`，main／tag `v1.0.0` 已推送（commit `96f45059b21c4d57cf5f34104a0800e7a77ba560`）；Release `https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0` 已發佈（2026-12-26 03:21 HKT；`draft=false`、`prerelease=false`），附件 `XiuXianMod_v1.0.0.zip` 348,927 bytes，下載驗證 SHA256 = `0cc5d7a123ccad7bb57a1491455c527fdad622d7ec63e2982b29c2f83d775e7a`（與 `SHA256SUMS.txt` 一致）。
+- Steam 工作坊：遊戲內 NML 模組列表連點 `XiuXianMod` 圖示 8 次 →「Steam 創意工坊」→ 上傳模組（選 Gameplay／Traits／Civilizations／Items／UI & QoL，填英文 changelog）；Steam 日誌 `Upload finished OK (FileID 3863144532)`（04:23:21 HKT）。新建時預設隱藏，已用 Steam 用戶端內建瀏覽器登入 `chengxiwu52` 開啟物品頁，把可見性改為公開；`GetPublishedFileDetails` 回 `result=1`、`visibility=0`、`title=XiuXianMod`、`file_size=949354`、`time_created=1798230200`（04:23:20 HKT）、`banned=0`、tags `Mod, AI-Made, Gameplay, Traits, Civilizations, Items, UI & QoL`；匿名 HTTP `GET https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532` 回 `200`，`<title>Steam Workshop::XiuXianMod</title>`。
+- 未做／可選後續：未做退訂／重訂或第二乾淨帳號訂閱載入回歸；工作坊頁目前為 NML 自動帶入的 `mod.json` 簡介＋AI 披露＋ModLoader 連結，未貼完整雙語文案或上傳 3 張截圖；已列入 P5 技術筆記 §6／§8。詳見 `06_發佈/發佈檢查清單.md`。

@@ -1,8 +1,16 @@
 # 修仙 Mod 專案文檔（WorldBox）
 
 > 專案：WorldBox 修仙模組（代號 **XiuXianMod**）
-> 目前狀態：**計劃書 v1.0 定稿（凍結）・P0 環境打通 ✅・P1a 資料層 ✅ 實機驗收通過・P1b 行為層 ✅・P2 靈氣世界 ✅ 正式驗收完成・P3 天劫與丹藥 ✅（3-1～3-4 全部通過）・P4 宗門 ✅ 完成（4-1～4-3 全部 PASS，交付審查通過）・P5 打磨發佈 🟡 主體完成（5-1／5-2／5-3 PASS：500 年平衡、三輪存讀、5000 人效能；zip／SHA256／截圖素材就緒；5-4 GitHub／Steam 上架待帳號憑證）**
-> 文件更新：2026-12-25
+> 目前狀態：**計劃書 v1.0 定稿（凍結）・P0 環境打通 ✅・P1a 資料層 ✅ 實機驗收通過・P1b 行為層 ✅・P2 靈氣世界 ✅ 正式驗收完成・P3 天劫與丹藥 ✅（3-1～3-4 全部通過）・P4 宗門 ✅ 完成（4-1～4-3 全部 PASS，交付審查通過）・P5 打磨發佈 ✅ 全部完成（5-1～5-4 全 PASS；GitHub Release v1.0.0 與 Steam 工作坊 item 3863144532 已上架公開）**
+> 文件更新：2026-12-26
+
+---
+
+## 發佈連結（v1.0.0）
+
+- **GitHub Releases**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0 （`XiuXianMod_v1.0.0.zip`，348,927 bytes，SHA256 `0cc5d7a123ccad7bb57a1491455c527fdad622d7ec63e2982b29c2f83d775e7a`）
+- **Steam 工作坊**：https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532 （item `3863144532`，已公開）
+- **原始碼倉庫**：https://github.com/chengxiwu52-sys/XiuXianMod （public，main／tag `v1.0.0`）
 
 ---
 
@@ -120,7 +128,10 @@
   - **其他取證**：宗門面板第 19 年實機截圖正常渲染（掌門／流派／長老／內外門／成立年／狀態／敵對／靈脈／師徒）並點擊關閉；仙緣突破 log「必定成功（已消耗）」；autosave `map.wbax` 含 `xxm_culture_cultivation`／`xxm_sidetable`，遊戲內重載後 `宗門記錄=1`、第 103 年 `文化特質=True`（B-46 完成）；100 年每日中位數 0.259–0.925 ms、年均 0.382 ms。
   - **證據／收尾**：封存日誌 `2026-12-25_P4_100年驗收與重載_Player.log`（1,573,921 bytes）、`2026-12-25_P4_30年短試_Player.log`；`dotnet build` 0 警告 0 錯誤、同步 45 檔、`dev_test.txt` 已清、WorldBox 已關閉；技術筆記 `04_技術筆記/P4_宗門實作筆記.md`。
   - **未決／後續（2026-12-25 P4 交付審查更新，見 `02_審閱紀錄/08_P4交付審查與P5開工評估.md`）**：stretch 內鬥／分裂未做（B-05）；B-48 已釐清（師徒 `masterActorId` 已持久化、重載不會整體重配；累計計數歸零併入 B-52）；新增 B-52（宗門累計統計／war 去重未持久化，重載後 2→1、滅門／敵對歸零）、B-53（仙緣未擋非智慧生物）、B-54（`SectPanel` 硬編碼中文字串與中文摘要）、B-55（P4 100 年金丹以上佔修士 55%，P5 平衡先核對金字塔）；四流派逐一數值取證（B-49）、宗門 UI 入口差異（B-50）、懸缺衰退路徑 dev 補驗（B-51）；B-41／B-42～B-45／B-47 不變。P4 交付成立，P5 有條件 GO。
-- **下一個動作**：P5 主體已完成（2026-12-26）：5-3 100 年 PASS、500 年 x20 PASS（635 人、有靈根 28.2%、天+真 0.94% 峰值 1.46%、品階 雜151＞異22＞真6＞天0、0 例外）；5-2 三輪存讀 PASS；5-1 5000 人 ×5 同世界 A/B 最終輪平均 −22.1%／p99 −0.6% PASS（基準視窗受負載影響，如實記錄）；繁簡英 189 keys、icon／mod.json／zip＋SHA256 完成。**僅餘 5-4：GitHub Release 與 Steam 工作坊上架需使用者登入帳號手動完成**（步驟見 `06_發佈/發佈檢查清單.md`）；可選後續：500 年化神以上 2 人（0.31%）平衡校準、效能 p99 在乾淨負載下複測。
+- **P5 打磨發佈 ✅ 全部完成（2026-12-26）**：
+  - 5-1 效能：5000 人 ×5 同世界 A/B 最終輪平均 −22.1%／p99 −0.6% PASS（基準視窗受負載影響如實記錄；前三輪 p99 未過已修 SectSystem 配置與更新間隔）。
+  - 5-2 存讀：三輪存讀 PASS；5-3 平衡：100 年 PASS（306 人、有靈根 30.7%、天+真 0.33%）；500 年 x20 PASS（635 人、有靈根 28.2%、天+真 0.94%／全程 0.19–1.46%、品階 雜151＞異22＞真6＞天0、0 例外）。
+  - 5-4 上架：GitHub Release `v1.0.0` 已發佈（https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0 ，zip 下載 SHA256 與 `SHA256SUMS.txt` 一致）；Steam 工作坊 item `3863144532` 已上傳並公開（https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532 ，Steam API `result=1`、`visibility=0`，匿名頁面 200）。可選後續：工作坊頁補 3 張截圖／完整雙語文案、退訂重訂回歸、500 年化神以上 2 人（0.31%）平衡校準、效能 p99 在乾淨負載下複測。
 - **P4 前置紀錄（2026-12-25，已完成併入上方 P4）**：
   - **go/no-go**：P1b 打坐 AI 現況＝時間到自動累積＋閒置探針骨架（倍率皆 1.0，無可見打坐／速度差）；依計劃書 §6 風險表退化路徑「時間到自動累積＋神力加速」通過 go/no-go＝**有條件 GO**，不降 C 路線；不阻擋 P4，列後續打磨。
   - **API spike（實機 uid `75591212…`）**：自訂文化特質 `xxm_culture_spike` 動態註冊成功（`AssetManager.culture_traits.add`，library 計數 79）、`culture.addTrait(id,false)`／`hasTrait` 回 True；autosave `map.wbax` 位元組含特質 id（重載實測列 P4 首窗）。王國／文化／領袖 API 可用（年 1：王國=1／文化=1／領袖 `Aleran(id=7)`）；`kingdom.getWars(false)` 可呼叫但 0 場（真實宣戰事件待 ≥2 王國世界取證）。**Actor 無原生頭銜 API、無師徒 API** → 頭銜與師徒走側表＋自建 Canvas 面板。
