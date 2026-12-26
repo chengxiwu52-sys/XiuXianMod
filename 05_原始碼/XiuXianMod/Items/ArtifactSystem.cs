@@ -137,6 +137,11 @@ namespace XiuXianMod.Items
             {
                 a.base_stats = new BaseStats();
             }
+            // 美術專項 M0：飛劍先換自訂測試圖，其餘法器維持模板原版圖示（ArtAssets 找不到時退回模板圖示）。
+            if (pId == Keys.ArtifactFlyingSword)
+            {
+                a.path_icon = ArtAssets.PathIcon(XiuXianConfig.ArtifactFlyingSwordIconPath, a.path_icon);
+            }
             EquipmentAsset added = AssetManager.items.add(a);
             return added ?? a;
         }

@@ -62,7 +62,11 @@ namespace XiuXianMod.Content.StatusEffects
             s.id = pId;
             s.locale_id = pLocale;
             s.locale_description = pDescLocale;
-            s.path_icon = FindVanillaStatusIcon();
+            // 美術專項 M0：渡劫先用自訂測試圖，其餘狀態維持原版佔位（ArtAssets 找不到時退回原版）。
+            string fallbackIcon = FindVanillaStatusIcon();
+            s.path_icon = pId == Keys.StatusTribulation
+                ? ArtAssets.PathIcon(XiuXianConfig.StatusTribulationIconPath, fallbackIcon)
+                : fallbackIcon;
             s.duration = pDuration;
             s.tier = StatusTier.Advanced;
             s.can_be_cured = false;

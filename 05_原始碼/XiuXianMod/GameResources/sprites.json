@@ -1,0 +1,43 @@
+{
+  "Default": {
+    "PixelsPerUnit": 1,
+    "PivotX": 0.5,
+    "PivotY": 0.5,
+    "BorderL": 0,
+    "BorderR": 0,
+    "BorderT": 0,
+    "BorderB": 0
+  },
+  "Specific": [
+    {
+      "Path": "xxm_panel_frame.png",
+      "PixelsPerUnit": 1,
+      "PivotX": 0.5,
+      "PivotY": 0.5,
+      "BorderL": 48,
+      "BorderR": 48,
+      "BorderT": 48,
+      "BorderB": 48
+    },
+    {
+      "Path": "xxm_panel_header.png",
+      "PixelsPerUnit": 1,
+      "PivotX": 0.5,
+      "PivotY": 0.5,
+      "BorderL": 40,
+      "BorderR": 40,
+      "BorderT": 16,
+      "BorderB": 16
+    },
+    {
+      "Path": "xxm_panel_divider.png",
+      "PixelsPerUnit": 1,
+      "PivotX": 0.5,
+      "PivotY": 0.5,
+      "BorderL": 8,
+      "BorderR": 8,
+      "BorderT": 0,
+      "BorderB": 0
+    }
+  ]
+}

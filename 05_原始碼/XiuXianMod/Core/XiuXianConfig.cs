@@ -17,11 +17,21 @@ namespace XiuXianMod.Core
         /// <summary>自訂分頁 ID（NML 會自動在前面加 Tab_）。</summary>
         public const string TabId = "XiuXian";
 
-        /// <summary>分頁圖示（P0 暫時重用原版圖示，P5 換成自己的像素圖）。</summary>
-        public const string TabIconPath = "ui/icons/iconSteam";
+        /// <summary>分頁圖示（美術專項 M0：自製測試圖；正式版見美術專項計劃書 §3.3）。</summary>
+        public const string TabIconPath = "Icons/xxm_tab_xiuxian";
 
-        /// <summary>神力按鈕圖示（P0 暫時重用原版圖示）。</summary>
-        public const string PowerTestIconPath = "ui/icons/iconAttack";
+        /// <summary>神力按鈕圖示（美術專項 M0：自製測試圖）。</summary>
+        public const string PowerTestIconPath = "Icons/xxm_power_test";
+
+        // 原版佔位圖示（只在自訂圖載入失敗時當備援；見 Core/ArtAssets.cs）。
+        public const string FallbackTabIconPath = "ui/icons/iconSteam";
+        public const string FallbackPowerIconPath = "ui/icons/iconAttack";
+        public const string FallbackLogIconPath = "ui/Icons/actor_traits/iconImmortal";
+
+        // 面板 9-slice 資源鍵（美術專項 M0；不帶 GameResources/ 或 .png）。
+        public const string PanelFrameKey = "UI/xxm_panel_frame";
+        public const string PanelHeaderKey = "UI/xxm_panel_header";
+        public const string PanelDividerKey = "UI/xxm_panel_divider";
 
         /// <summary>default_config.json 讀不到時使用的後備測試訊息（與 default_config.json 的預設值刻意不同，方便從 log 分辨是否讀到設定檔）。</summary>
         public const string FallbackTestMessage = "你好，修仙界！（P0 測試訊息・後備值）";
@@ -33,9 +43,6 @@ namespace XiuXianMod.Core
         public const string PowerInspectIconPath = "ui/icons/iconAttack";
         public const string PowerGrantRootIconPath = "ui/icons/iconAttack";
         public const string PowerDevAdvanceIconPath = "ui/icons/iconAttack";
-
-        /// <summary>修士面板（ScrollWindow）借用原版視窗節點的圖示欄位。</summary>
-        public const string PanelIconPath = "ui/icons/iconSteam";
 
         // ------------------------------------------------------------------
         // P1a：數值
@@ -142,8 +149,8 @@ namespace XiuXianMod.Core
         /// <summary>單次補算日夜的遊戲日上限，避免讀檔／時間跳躍一次灌入天文數字修為。</summary>
         public const double MaxCatchupGameDays = 30.0;
 
-        /// <summary>突破事件的世界年表圖示（暫時借用原版 trait 圖示，P5 換自繪）。</summary>
-        public const string LogBreakthroughIconPath = "ui/Icons/actor_traits/iconImmortal";
+        /// <summary>突破事件的世界年表圖示（美術專項 M0：自製測試圖；原版備援見 FallbackLogIconPath）。</summary>
+        public const string LogBreakthroughIconPath = "Icons/xxm_log_breakthrough";
 
         /// <summary>P1b 開發快進神力圖示（暫時借用原版圖示）。</summary>
         public const string PowerFastForwardIconPath = "ui/icons/iconAttack";
@@ -264,6 +271,10 @@ namespace XiuXianMod.Core
         public const string PowerTribulationIconPath = "ui/icons/iconAttack";
         public const string PowerGrantPillIconPath = "ui/icons/iconAttack";
         public const string PowerGrantArtifactIconPath = "ui/icons/iconAttack";
+
+        // 美術專項 M0 抽測（狀態／法器自訂圖；其餘 P3 圖示等 M2–M4 再換）。
+        public const string StatusTribulationIconPath = "Icons/xxm_status_tribulation";
+        public const string ArtifactFlyingSwordIconPath = "Icons/xxm_artifact_flying_sword";
 
         // ------------------------------------------------------------------
         // P4：宗門（定稿 §3.4／§3.5／§3.7；數值集中在這裡）

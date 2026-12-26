@@ -131,6 +131,20 @@ namespace XiuXianMod.Content.Traits
             return "";
         }
 
+        /// <summary>trait 圖示：美術專項 M0 先只讓天火靈根與練氣境界用自訂測試圖，其餘維持原版佔位。</summary>
+        private static string IconForTraitId(string pId)
+        {
+            if (pId == Keys.RootHeavenFire)
+            {
+                return ArtAssets.PathIcon("Icons/xxm_root_heaven_fire", _placeholderIcon);
+            }
+            if (pId == Keys.RealmQi)
+            {
+                return ArtAssets.PathIcon("Icons/xxm_realm_qi", _placeholderIcon);
+            }
+            return _placeholderIcon;
+        }
+
         private static void EnsureTrait(string pId, Rarity pRarity, TraitType pType)
         {
             if (AssetManager.traits.has(pId))
@@ -139,7 +153,7 @@ namespace XiuXianMod.Content.Traits
             }
             ActorTrait t = new ActorTrait();
             t.id = pId;
-            t.path_icon = _placeholderIcon;
+            t.path_icon = IconForTraitId(pId);
             t.group_id = Keys.TraitGroupId;
             t.rarity = pRarity;
             t.type = pType;

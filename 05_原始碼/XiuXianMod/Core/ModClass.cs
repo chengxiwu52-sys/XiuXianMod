@@ -142,6 +142,9 @@ namespace XiuXianMod.Core
                     LogError("P4 初始化有部分失敗：viewSect=" + viewSectOk + " destiny=" + destinyOk +
                         " cultureTrait=" + cultureTraitOk);
                 }
+
+                // 美術專項 M0：逐個測試鍵回報 NML 資源／檔案備援命中情況（見 04_技術筆記/美術專項實作筆記.md）。
+                ArtAssets.LogM0SelfCheck();
             }
             catch (Exception e)
             {

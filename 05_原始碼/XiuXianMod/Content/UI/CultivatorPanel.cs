@@ -318,11 +318,25 @@ namespace XiuXianMod.Content.UI
                 prt.anchoredPosition = new Vector2(0f, 0f);
 
                 Image bg = _panelGo.AddComponent<Image>();
-                bg.color = new Color(0.23f, 0.20f, 0.15f, 0.96f);
                 bg.raycastTarget = true;
-                Outline outline = _panelGo.AddComponent<Outline>();
-                outline.effectColor = new Color(0.82f, 0.68f, 0.36f, 1f);
-                outline.effectDistance = new Vector2(3f, -3f);
+                // 美術專項 M0：背景先試掛 9-slice 木框（UI/xxm_panel_frame）；取不到就維持原本純色＋描邊。
+                Sprite frame = ArtAssets.Get(XiuXianConfig.PanelFrameKey, null);
+                if (frame != null)
+                {
+                    bg.sprite = frame;
+                    bg.type = Image.Type.Sliced;
+                    bg.color = Color.white;
+                    ModClass.LogInfo(ArtAssets.LogTag + "[修士面板] 背景已套 9-slice：" + XiuXianConfig.PanelFrameKey +
+                        " border=" + frame.border.ToString());
+                }
+                else
+                {
+                    bg.color = new Color(0.23f, 0.20f, 0.15f, 0.96f);
+                    Outline outline = _panelGo.AddComponent<Outline>();
+                    outline.effectColor = new Color(0.82f, 0.68f, 0.36f, 1f);
+                    outline.effectDistance = new Vector2(3f, -3f);
+                    ModClass.LogWarning(ArtAssets.LogTag + "[修士面板] 9-slice 外框載入失敗，沿用純色背景");
+                }
 
                 Button closeBtn = _panelGo.AddComponent<Button>();
                 closeBtn.targetGraphic = bg;

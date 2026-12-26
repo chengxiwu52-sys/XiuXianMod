@@ -34,7 +34,7 @@ namespace XiuXianMod.Content.Powers
                     XiuXianConfig.TabId,
                     Keys.TabTitleXiuXian,
                     Keys.TabDescXiuXian,
-                    SpriteTextureLoader.getSprite(XiuXianConfig.TabIconPath));
+                    ArtAssets.Get(XiuXianConfig.TabIconPath, XiuXianConfig.FallbackTabIconPath));
                 if (_tab == null)
                 {
                     ModClass.LogError("建立分頁失敗：TabManager.CreateTab 回傳 null（id=" + XiuXianConfig.TabId + "）");
@@ -64,7 +64,7 @@ namespace XiuXianMod.Content.Powers
             {
                 PowerButton button = PowerButtonCreator.CreateGodPowerButton(
                     pPowerId,
-                    SpriteTextureLoader.getSprite(pIconPath));
+                    ArtAssets.Get(pIconPath, XiuXianConfig.FallbackPowerIconPath));
                 if (button == null)
                 {
                     ModClass.LogError("建立神力按鈕失敗：CreateGodPowerButton 回傳 null（powerId=" + pPowerId + "）");

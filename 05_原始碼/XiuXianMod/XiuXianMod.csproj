@@ -57,5 +57,10 @@
             <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.UIModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
+        <!-- 美術專項 M0：ArtAssets 檔案備援用 Texture2D.LoadImage（ImageConversion） -->
+        <Reference Include="UnityEngine.ImageConversionModule">
+            <HintPath>$(WorldBoxDir)\worldbox_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
     </ItemGroup>
 </Project>
