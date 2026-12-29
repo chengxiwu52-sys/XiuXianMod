@@ -45,21 +45,22 @@ namespace XiuXianMod.Core
             return null;
         }
 
-        /// <summary>給 path_icon 字串欄位用：自訂圖存在則回資源鍵，否則回原版佔位路徑。</summary>
+        /// <summary>給 path_icon 字串欄位用：自訂圖真的載得到（NML 資源或檔案備援）才回資源鍵，否則回原版佔位路徑。</summary>
         public static string PathIcon(string pKey, string pFallback)
         {
             try
             {
-                if (File.Exists(FilePathFor(pKey)))
+                Sprite custom = TryCustom(pKey);
+                if (custom != null)
                 {
                     return pKey;
                 }
             }
             catch (Exception e)
             {
-                WarnOnce("pathicon:" + pKey, pKey + " 檢查自訂圖檔失敗：" + e.Message);
+                WarnOnce("pathicon:" + pKey, pKey + " 檢查自訂圖失敗：" + e.Message);
             }
-            WarnOnce("pathicon-fallback:" + pKey, pKey + " 找不到 GameResources 圖檔，沿用原版圖示：" + pFallback);
+            WarnOnce("pathicon-fallback:" + pKey, pKey + " 找不到自訂圖，沿用原版圖示：" + pFallback);
             return pFallback;
         }
 
@@ -170,8 +171,8 @@ namespace XiuXianMod.Core
             {
                 XiuXianConfig.TabIconPath,
                 XiuXianConfig.PowerTestIconPath,
-                "Icons/xxm_root_heaven_fire",
-                "Icons/xxm_realm_qi",
+                XiuXianConfig.RootHeavenFireIconPath,
+                XiuXianConfig.RealmQiIconPath,
                 XiuXianConfig.StatusTribulationIconPath,
                 XiuXianConfig.LogBreakthroughIconPath,
                 XiuXianConfig.ArtifactFlyingSwordIconPath,

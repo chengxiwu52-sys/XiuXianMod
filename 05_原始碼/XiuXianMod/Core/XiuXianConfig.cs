@@ -17,10 +17,10 @@ namespace XiuXianMod.Core
         /// <summary>自訂分頁 ID（NML 會自動在前面加 Tab_）。</summary>
         public const string TabId = "XiuXian";
 
-        /// <summary>分頁圖示（美術專項 M0：自製測試圖；正式版見美術專項計劃書 §3.3）。</summary>
+        /// <summary>分頁圖示（美術專項 M2 定稿：自製 28×28 像素圖）。</summary>
         public const string TabIconPath = "Icons/xxm_tab_xiuxian";
 
-        /// <summary>神力按鈕圖示（美術專項 M0：自製測試圖）。</summary>
+        /// <summary>測試神力圖示（美術專項 M2 定稿：卷軸問號卷）。</summary>
         public const string PowerTestIconPath = "Icons/xxm_power_test";
 
         // 原版佔位圖示（只在自訂圖載入失敗時當備援；見 Core/ArtAssets.cs）。
@@ -33,16 +33,20 @@ namespace XiuXianMod.Core
         public const string PanelHeaderKey = "UI/xxm_panel_header";
         public const string PanelDividerKey = "UI/xxm_panel_divider";
 
+        /// <summary>靈根／境界 trait 圖示（美術專項 M0 抽測圖；M3 換正式圖時只改常數值）。</summary>
+        public const string RootHeavenFireIconPath = "Icons/xxm_root_heaven_fire";
+        public const string RealmQiIconPath = "Icons/xxm_realm_qi";
+
         /// <summary>default_config.json 讀不到時使用的後備測試訊息（與 default_config.json 的預設值刻意不同，方便從 log 分辨是否讀到設定檔）。</summary>
         public const string FallbackTestMessage = "你好，修仙界！（P0 測試訊息・後備值）";
 
         // ------------------------------------------------------------------
-        // P1a：神力圖示（暫時重用原版圖示，P5 前換自繪；BACKLOG B-19／B-26）
+        // P1a：神力圖示（美術專項 M2 定稿：自製 28×28 像素圖）
         // ------------------------------------------------------------------
 
-        public const string PowerInspectIconPath = "ui/icons/iconAttack";
-        public const string PowerGrantRootIconPath = "ui/icons/iconAttack";
-        public const string PowerDevAdvanceIconPath = "ui/icons/iconAttack";
+        public const string PowerInspectIconPath = "Icons/xxm_power_inspect";
+        public const string PowerGrantRootIconPath = "Icons/xxm_power_grant_root";
+        public const string PowerDevAdvanceIconPath = "Icons/xxm_power_dev_advance";
 
         // ------------------------------------------------------------------
         // P1a：數值
@@ -152,8 +156,8 @@ namespace XiuXianMod.Core
         /// <summary>突破事件的世界年表圖示（美術專項 M0：自製測試圖；原版備援見 FallbackLogIconPath）。</summary>
         public const string LogBreakthroughIconPath = "Icons/xxm_log_breakthrough";
 
-        /// <summary>P1b 開發快進神力圖示（暫時借用原版圖示）。</summary>
-        public const string PowerFastForwardIconPath = "ui/icons/iconAttack";
+        /// <summary>P1b 開發快進神力圖示（美術專項 M2 定稿）。</summary>
+        public const string PowerFastForwardIconPath = "Icons/xxm_power_fast_forward";
 
         // ------------------------------------------------------------------
         // P2：靈氣世界（定稿 §3.2／§5 P2；數值全部集中在這裡）
@@ -204,9 +208,9 @@ namespace XiuXianMod.Core
         /// <summary>靈氣地圖寫回 MapStats.custom_data 的間隔（遊戲日）。2026-12-24 實測同步存檔約 20–30 ms；30 日在 ×5 下約每秒一次，300 秒 p99 風險高，改 180 日（×5 約每 6 秒一次）。</summary>
         public const int QiSaveIntervalGameDays = 180;
 
-        /// <summary>P2 神力圖示（暫時借用原版圖示，P5 換自繪）。</summary>
-        public const string PowerQiInfuseIconPath = "ui/icons/iconAttack";
-        public const string PowerQiTideIconPath = "ui/icons/iconAttack";
+        /// <summary>P2 神力圖示（美術專項 M2 定稿）。</summary>
+        public const string PowerQiInfuseIconPath = "Icons/xxm_power_qi_infuse";
+        public const string PowerQiTideIconPath = "Icons/xxm_power_qi_tide";
 
         // ------------------------------------------------------------------
         // P3：天劫與丹藥（定稿 §3.3／§3.5／§3.6；數值集中於此）
@@ -267,12 +271,12 @@ namespace XiuXianMod.Core
         public const float ArtifactSwordDamagePercent = 0.10f;
         public const int ArtifactSwordIntervalDays = 2;
 
-        /// <summary>P3 神力圖示（暫時借用原版圖示，P5 換自繪）。</summary>
-        public const string PowerTribulationIconPath = "ui/icons/iconAttack";
-        public const string PowerGrantPillIconPath = "ui/icons/iconAttack";
-        public const string PowerGrantArtifactIconPath = "ui/icons/iconAttack";
+        /// <summary>P3 神力圖示（美術專項 M2 定稿）。</summary>
+        public const string PowerTribulationIconPath = "Icons/xxm_power_tribulation";
+        public const string PowerGrantPillIconPath = "Icons/xxm_power_grant_pill";
+        public const string PowerGrantArtifactIconPath = "Icons/xxm_power_grant_artifact";
 
-        // 美術專項 M0 抽測（狀態／法器自訂圖；其餘 P3 圖示等 M2–M4 再換）。
+        // 美術專項 M0 抽測（狀態／法器暫用 M0 自訂圖；M3/M4 換正式圖時只改常數值）。
         public const string StatusTribulationIconPath = "Icons/xxm_status_tribulation";
         public const string ArtifactFlyingSwordIconPath = "Icons/xxm_artifact_flying_sword";
 
@@ -320,8 +324,8 @@ namespace XiuXianMod.Core
         public const string CultureCultivationIconPath = "ui/Icons/culture_traits/culture_trait_youth_reverence";
         public const string CultureCultivationGroupId = "happiness";
 
-        /// <summary>P4 神力圖示（暫時借用原版圖示，P5 換自繪）。</summary>
-        public const string PowerGrantDestinyIconPath = "ui/icons/iconAttack";
-        public const string PowerViewSectIconPath = "ui/icons/iconAttack";
+        /// <summary>P4 神力圖示（美術專項 M2 定稿）。</summary>
+        public const string PowerGrantDestinyIconPath = "Icons/xxm_power_grant_destiny";
+        public const string PowerViewSectIconPath = "Icons/xxm_power_view_sect";
     }
 }

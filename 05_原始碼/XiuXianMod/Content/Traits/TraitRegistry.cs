@@ -136,11 +136,11 @@ namespace XiuXianMod.Content.Traits
         {
             if (pId == Keys.RootHeavenFire)
             {
-                return ArtAssets.PathIcon("Icons/xxm_root_heaven_fire", _placeholderIcon);
+                return ArtAssets.PathIcon(XiuXianConfig.RootHeavenFireIconPath, _placeholderIcon);
             }
             if (pId == Keys.RealmQi)
             {
-                return ArtAssets.PathIcon("Icons/xxm_realm_qi", _placeholderIcon);
+                return ArtAssets.PathIcon(XiuXianConfig.RealmQiIconPath, _placeholderIcon);
             }
             return _placeholderIcon;
         }
