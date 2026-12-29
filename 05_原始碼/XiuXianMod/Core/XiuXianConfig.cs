@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using XiuXianMod.Data;
+
 namespace XiuXianMod.Core
 {
     /// <summary>
@@ -33,9 +36,82 @@ namespace XiuXianMod.Core
         public const string PanelHeaderKey = "UI/xxm_panel_header";
         public const string PanelDividerKey = "UI/xxm_panel_divider";
 
-        /// <summary>靈根／境界 trait 圖示（美術專項 M0 抽測圖；M3 以同名正式圖覆蓋，其餘 trait 於 M3 補常數）。</summary>
+        // ------------------------------------------------------------------
+        // 美術專項 M3：靈根 16 張＋境界 8 張 trait 圖示（全部自製 28×28 像素圖）
+        // 圖示鍵＝Data/Keys 的 trait id（路徑固定 Icons/<traitId>），由下方 TraitIconPaths 集中對照。
+        // ------------------------------------------------------------------
+
+        /// <summary>天靈根 5 系。</summary>
+        public const string RootHeavenMetalIconPath = "Icons/xxm_root_heaven_metal";
+        public const string RootHeavenWoodIconPath = "Icons/xxm_root_heaven_wood";
+        public const string RootHeavenWaterIconPath = "Icons/xxm_root_heaven_water";
         public const string RootHeavenFireIconPath = "Icons/xxm_root_heaven_fire";
+        public const string RootHeavenEarthIconPath = "Icons/xxm_root_heaven_earth";
+
+        /// <summary>真靈根 5 系。</summary>
+        public const string RootTrueMetalIconPath = "Icons/xxm_root_true_metal";
+        public const string RootTrueWoodIconPath = "Icons/xxm_root_true_wood";
+        public const string RootTrueWaterIconPath = "Icons/xxm_root_true_water";
+        public const string RootTrueFireIconPath = "Icons/xxm_root_true_fire";
+        public const string RootTrueEarthIconPath = "Icons/xxm_root_true_earth";
+
+        /// <summary>異靈根 5 系。</summary>
+        public const string RootDualMetalIconPath = "Icons/xxm_root_dual_metal";
+        public const string RootDualWoodIconPath = "Icons/xxm_root_dual_wood";
+        public const string RootDualWaterIconPath = "Icons/xxm_root_dual_water";
+        public const string RootDualFireIconPath = "Icons/xxm_root_dual_fire";
+        public const string RootDualEarthIconPath = "Icons/xxm_root_dual_earth";
+
+        /// <summary>雜靈根。</summary>
+        public const string RootMixedIconPath = "Icons/xxm_root_mixed";
+
+        /// <summary>境界 8 階（練氣～大乘）。</summary>
         public const string RealmQiIconPath = "Icons/xxm_realm_qi";
+        public const string RealmFoundationIconPath = "Icons/xxm_realm_foundation";
+        public const string RealmGoldenCoreIconPath = "Icons/xxm_realm_golden_core";
+        public const string RealmNascentSoulIconPath = "Icons/xxm_realm_nascent_soul";
+        public const string RealmSpiritIconPath = "Icons/xxm_realm_spirit";
+        public const string RealmVoidIconPath = "Icons/xxm_realm_void";
+        public const string RealmBodyIconPath = "Icons/xxm_realm_body";
+        public const string RealmDachengIconPath = "Icons/xxm_realm_dacheng";
+
+        /// <summary>trait id → 自訂圖示資源鍵（24 個靈根／境界 trait；TraitRegistry 只查這張表，不散寫字面量）。</summary>
+        private static readonly Dictionary<string, string> TraitIconPaths = new Dictionary<string, string>
+        {
+            { Keys.RootHeavenMetal, RootHeavenMetalIconPath },
+            { Keys.RootHeavenWood, RootHeavenWoodIconPath },
+            { Keys.RootHeavenWater, RootHeavenWaterIconPath },
+            { Keys.RootHeavenFire, RootHeavenFireIconPath },
+            { Keys.RootHeavenEarth, RootHeavenEarthIconPath },
+            { Keys.RootTrueMetal, RootTrueMetalIconPath },
+            { Keys.RootTrueWood, RootTrueWoodIconPath },
+            { Keys.RootTrueWater, RootTrueWaterIconPath },
+            { Keys.RootTrueFire, RootTrueFireIconPath },
+            { Keys.RootTrueEarth, RootTrueEarthIconPath },
+            { Keys.RootDualMetal, RootDualMetalIconPath },
+            { Keys.RootDualWood, RootDualWoodIconPath },
+            { Keys.RootDualWater, RootDualWaterIconPath },
+            { Keys.RootDualFire, RootDualFireIconPath },
+            { Keys.RootDualEarth, RootDualEarthIconPath },
+            { Keys.RootMixed, RootMixedIconPath },
+            { Keys.RealmQi, RealmQiIconPath },
+            { Keys.RealmFoundation, RealmFoundationIconPath },
+            { Keys.RealmGoldenCore, RealmGoldenCoreIconPath },
+            { Keys.RealmNascentSoul, RealmNascentSoulIconPath },
+            { Keys.RealmSpirit, RealmSpiritIconPath },
+            { Keys.RealmVoid, RealmVoidIconPath },
+            { Keys.RealmBody, RealmBodyIconPath },
+            { Keys.RealmDacheng, RealmDachengIconPath },
+        };
+
+        /// <summary>取 trait 對應的自訂圖示鍵；非靈根／境界 trait 回傳 null（由呼叫端用原版備援）。</summary>
+        public static string TraitIconPathFor(string pTraitId)
+        {
+            string path;
+            return !string.IsNullOrEmpty(pTraitId) && TraitIconPaths.TryGetValue(pTraitId, out path)
+                ? path
+                : null;
+        }
 
         /// <summary>default_config.json 讀不到時使用的後備測試訊息（與 default_config.json 的預設值刻意不同，方便從 log 分辨是否讀到設定檔）。</summary>
         public const string FallbackTestMessage = "你好，修仙界！（P0 測試訊息・後備值）";
@@ -153,7 +229,7 @@ namespace XiuXianMod.Core
         /// <summary>單次補算日夜的遊戲日上限，避免讀檔／時間跳躍一次灌入天文數字修為。</summary>
         public const double MaxCatchupGameDays = 30.0;
 
-        /// <summary>突破事件的世界年表圖示（美術專項 M0：自製測試圖；原版備援見 FallbackLogIconPath）。</summary>
+        /// <summary>突破等年表事件共用圖示（美術專項 M3 定稿：仙階＋破境金星；原版備援見 FallbackLogIconPath）。</summary>
         public const string LogBreakthroughIconPath = "Icons/xxm_log_breakthrough";
 
         /// <summary>P1b 開發快進神力圖示（美術專項 M2 定稿）。</summary>
@@ -276,8 +352,10 @@ namespace XiuXianMod.Core
         public const string PowerGrantPillIconPath = "Icons/xxm_power_grant_pill";
         public const string PowerGrantArtifactIconPath = "Icons/xxm_power_grant_artifact";
 
-        // 美術專項 M0 抽測（狀態／法器暫用 M0 自訂圖；M3/M4 換正式圖時只改常數值）。
+        // 美術專項 M3 定稿：渡劫／走火入魔狀態圖示（ArtAssets 找不到時退回原版燃燒圖示）。
         public const string StatusTribulationIconPath = "Icons/xxm_status_tribulation";
+        public const string StatusQiDeviationIconPath = "Icons/xxm_status_qi_deviation";
+        // 美術專項 M4 才換正式圖：飛劍暫沿用 M0 抽測圖（其餘法器於 M4 補常數）。
         public const string ArtifactFlyingSwordIconPath = "Icons/xxm_artifact_flying_sword";
 
         // ------------------------------------------------------------------
@@ -320,8 +398,9 @@ namespace XiuXianMod.Core
         public const double MasterDiscipleCultivationBonus = 1.10;
         public const int SectMaxApprenticesPerMaster = 3;
 
-        /// <summary>正式修仙文化特質借用的原版圖示（P5 換自繪，沿用 P4 spike 已驗證可用的圖示）。</summary>
-        public const string CultureCultivationIconPath = "ui/Icons/culture_traits/culture_trait_youth_reverence";
+        /// <summary>正式修仙文化特質圖示（美術專項 M3 定稿：山門＋太極雲紋；找不到時退回原版文化圖示）。</summary>
+        public const string CultureCultivationIconPath = "Icons/xxm_culture_xiuxian";
+        public const string FallbackCultureIconPath = "ui/Icons/culture_traits/culture_trait_youth_reverence";
         public const string CultureCultivationGroupId = "happiness";
 
         /// <summary>P4 神力圖示（美術專項 M2 定稿）。</summary>

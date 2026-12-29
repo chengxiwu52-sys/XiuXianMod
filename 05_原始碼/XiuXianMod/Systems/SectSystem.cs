@@ -169,7 +169,7 @@ namespace XiuXianMod.Systems
                 t.can_be_given = true;
                 t.can_be_removed = true;
                 t.base_stats = new BaseStats();
-                t.path_icon = XiuXianConfig.CultureCultivationIconPath;
+                t.path_icon = ArtAssets.PathIcon(XiuXianConfig.CultureCultivationIconPath, XiuXianConfig.FallbackCultureIconPath);
                 t.group_id = XiuXianConfig.CultureCultivationGroupId;
                 CultureTrait added = AssetManager.culture_traits.add(t);
                 _cultureRegistered = added != null && AssetManager.culture_traits.has(Keys.CultureCultivation);

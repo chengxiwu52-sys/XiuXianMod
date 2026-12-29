@@ -40,7 +40,7 @@ namespace XiuXianMod.Content.Traits
                     ModClass.LogInfo("[Trait] 已註冊 trait 分組：" + Keys.TraitGroupId);
                 }
 
-                // 2) 圖示暫時借原版 trait 的 path_icon（P1a 不自製美術；P5 前換成自繪，BACKLOG B-19）
+                // 2) 原版 trait 圖示：僅在自訂圖示載入失敗時當備援（美術專項 M3 已全部換自製圖）
                 _placeholderIcon = FindVanillaTraitIcon();
 
                 // 3) 靈根 trait（天/真/異 ×5 系 + 雜 ×1 = 16）
@@ -62,7 +62,7 @@ namespace XiuXianMod.Content.Traits
                 }
 
                 _registered = true;
-                ModClass.LogInfo("[Trait] 靈根／境界 trait 註冊完成，共 " + _registeredCount + " 個（圖示暫借：" +
+                ModClass.LogInfo("[Trait] 靈根／境界 trait 註冊完成，共 " + _registeredCount + " 個（圖示：M3 自訂 24 張，載入失敗備援：" +
                     (string.IsNullOrEmpty(_placeholderIcon) ? "（無）" : _placeholderIcon) + "）");
                 return true;
             }
@@ -131,16 +131,13 @@ namespace XiuXianMod.Content.Traits
             return "";
         }
 
-        /// <summary>trait 圖示：美術專項 M0 先只讓天火靈根與練氣境界用自訂測試圖，其餘維持原版佔位。</summary>
+        /// <summary>trait 圖示：美術專項 M3 起 24 個靈根／境界 trait 全走 XiuXianConfig 集中對照表的自訂圖；載入失敗才退回原版備援。</summary>
         private static string IconForTraitId(string pId)
         {
-            if (pId == Keys.RootHeavenFire)
+            string iconPath = XiuXianConfig.TraitIconPathFor(pId);
+            if (!string.IsNullOrEmpty(iconPath))
             {
-                return ArtAssets.PathIcon(XiuXianConfig.RootHeavenFireIconPath, _placeholderIcon);
-            }
-            if (pId == Keys.RealmQi)
-            {
-                return ArtAssets.PathIcon(XiuXianConfig.RealmQiIconPath, _placeholderIcon);
+                return ArtAssets.PathIcon(iconPath, _placeholderIcon);
             }
             return _placeholderIcon;
         }
