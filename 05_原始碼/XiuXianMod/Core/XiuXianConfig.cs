@@ -33,7 +33,7 @@ namespace XiuXianMod.Core
         public const string PanelHeaderKey = "UI/xxm_panel_header";
         public const string PanelDividerKey = "UI/xxm_panel_divider";
 
-        /// <summary>靈根／境界 trait 圖示（美術專項 M0 抽測圖；M3 換正式圖時只改常數值）。</summary>
+        /// <summary>靈根／境界 trait 圖示（美術專項 M0 抽測圖；M3 以同名正式圖覆蓋，其餘 trait 於 M3 補常數）。</summary>
         public const string RootHeavenFireIconPath = "Icons/xxm_root_heaven_fire";
         public const string RealmQiIconPath = "Icons/xxm_realm_qi";
 

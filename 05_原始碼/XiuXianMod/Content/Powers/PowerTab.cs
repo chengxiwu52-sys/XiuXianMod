@@ -8,9 +8,9 @@ using XiuXianMod.Data;
 namespace XiuXianMod.Content.Powers
 {
     /// <summary>
-    /// 「修仙」分頁的唯一入口（P0 測試神力＋P1a 神力共用同一個分頁與版面）。
+    /// 「修仙」分頁的唯一入口（P0 測試神力＋P1a–P4 神力共用同一個分頁與版面）。
     /// 規則：必須「先註冊 GodPower，再呼叫 AddButton」；分頁第一次用到時才建立（失敗只記 log）。
-    /// 分組只有一個 "cultivation"：P0 測試神力與 P1a 三顆神力都放同一組（4 顆自動排成 2×2）。
+    /// 分組只有一個 "cultivation"：全部神力（目前 12 顆，含 P0 測試神力）放同一組自動排列。
     /// 原本分 test / cultivation 兩組時，NML 只讓第二組（右下兩顆）能點、上面一排點不動；
     /// 同一組就沒有這個問題（P0 單一按鈕時也是同一組、可點）。
     /// </summary>
