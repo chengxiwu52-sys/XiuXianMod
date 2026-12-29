@@ -14,8 +14,8 @@ namespace XiuXianMod.Items
     ///   - 護身玉符（飾品）：每日小幅回血（週期性護盾／回血概念）。
     ///   - 儲物袋（飾品）：修煉速度 +25%。
     /// 原版沒有消耗品背包，但裝備系統現成；法器用 EquipmentAsset（ScriptableObject）建立，
-    /// 由「賜法器」神力裝備到角色身上；素材沿用原版同型裝備圖示（P5 換自繪）。
-    /// 為避免依賴 NML 的 ItemAssetCreator（版本相容風險），用反射複製原版模板欄位後改 id/型態。
+    /// 由「賜法器」神力裝備到角色身上；美術專項 M4 起三件法器已換自繪圖示與手持貼圖（自訂圖缺失時退回原版模板圖示）。
+    /// 為避免依賴 NML 的 ItemAssetCreator（版本相容風險），用反射複製原版模板欄位後改 id/型態（EquipmentAsset 為原版 ItemAsset 衍生類）。
     /// </summary>
     public static class ArtifactSystem
     {
