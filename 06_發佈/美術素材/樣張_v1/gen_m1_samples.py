@@ -426,22 +426,27 @@ def make_panel_frame():
     d.rectangle((185, 2, 189, 189), fill=F["wood_sh"])
 
     # 木紋（只畫在四個 48×48 角落區內，中段拉伸不變形）
-    grain_segs = [
-        # 左上（水平紋在上下木條、垂直紋在左右木條）
+    # 水平紋畫在上下木條，垂直紋畫在左右木條（座標系分開，避免把垂直紋畫成橫線）
+    grain_h = [
+        # 左上、右上
         (16, 30, 8, F["wood_hi"]), (32, 44, 12, F["wood_lo"]), (14, 36, 17, F["wood_lo"]),
-        (8, 16, 30, F["wood_hi"]), (12, 32, 44, F["wood_lo"]), (17, 14, 36, F["wood_lo"]),
-        # 右上
         (148, 160, 8, F["wood_hi"]), (163, 176, 12, F["wood_lo"]), (156, 178, 17, F["wood_lo"]),
-        (181, 16, 30, F["wood_lo"]), (183, 32, 44, F["wood_hi"]), (176, 14, 36, F["wood_lo"]),
-        # 左下
+        # 左下、右下
         (16, 30, 180, F["wood_lo"]), (32, 44, 184, F["wood_lo"]), (14, 36, 175, F["wood_hi"]),
-        (8, 148, 160, F["wood_hi"]), (12, 163, 176, F["wood_lo"]), (17, 156, 178, F["wood_lo"]),
-        # 右下
         (148, 160, 180, F["wood_lo"]), (163, 176, 184, F["wood_lo"]), (156, 178, 175, F["wood_lo"]),
-        (181, 148, 160, F["wood_lo"]), (183, 163, 176, F["wood_lo"]), (176, 156, 178, F["wood_lo"]),
     ]
-    for x0, x1, y, col in grain_segs:
+    grain_v = [
+        # 左上、右上
+        (7, 14, 36, F["wood_hi"]), (11, 24, 44, F["wood_lo"]), (17, 14, 36, F["wood_lo"]),
+        (181, 14, 36, F["wood_lo"]), (183, 24, 44, F["wood_hi"]), (176, 14, 36, F["wood_lo"]),
+        # 左下、右下
+        (7, 148, 172, F["wood_lo"]), (11, 158, 180, F["wood_lo"]), (17, 152, 176, F["wood_hi"]),
+        (181, 148, 172, F["wood_lo"]), (183, 158, 180, F["wood_lo"]), (176, 152, 176, F["wood_lo"]),
+    ]
+    for x0, x1, y, col in grain_h:
         d.line((x0, y, x1, y), fill=col, width=1)
+    for x, y0, y1, col in grain_v:
+        d.line((x, y0, x, y1), fill=col, width=1)
 
     # 金銅飾條 24..26（3px）
     d.rectangle((24, 24, 167, 167), outline=F["trim"], width=3)
@@ -571,7 +576,7 @@ def draw_text_center(d, cx, y, text, font, fill):
     d.text((cx - w / 2, y), text, font=font, fill=fill)
 
 
-def make_sheet(stats_list, frame, frame_ok, contrast):
+def make_sheet(stats_list, frame, frame_flags, contrast):
     W, H = 1840, 1400
     BG = (24, 27, 22, 255)
     PANEL_BG = (35, 40, 33, 255)
@@ -599,7 +604,7 @@ def make_sheet(stats_list, frame, frame_ok, contrast):
 
     # ---- A. 圖示卡片
     d.text((40, 156), "A. 代表圖示｜28×28 原生 → 4× 最近鄰放大（112×112）", font=f_h2, fill=GOLDC)
-    note = "色數 6–10｜1px 描邊 #241A14｜主體置中・四邊留白 3–4px｜透明底"
+    note = "色數 6–10｜主體 1px 描邊 #241A14｜主體置中・四邊留白 3–4px｜透明底"
     d.text((W - 40 - d.textlength(note, font=f_small), 164), note, font=f_small, fill=MUTED)
     cards_y = 202
     card_w, card_h, gap = 280, 300, 16
@@ -654,7 +659,6 @@ def make_sheet(stats_list, frame, frame_ok, contrast):
     d.text((244, top + 30), "青框＝\n中心 96×96\n拉伸區\n(border 48)", font=f_tiny, fill=CYANC, spacing=4)
     small_y = top + 30 + 192 + 26
     d.text((40, small_y), "9-slice 小尺寸 380×240", font=f_h3, fill=TEXT)
-    pv_small = render_panel_preview(frame, 380, 240, lines=["道號：凌霄　境界：金丹", "靈根：天靈根・火"], title="修士面板")
     # 小尺寸字級改小一點（重新繪製避免標題過大）
     pv_small = Image.new("RGBA", (380, 240), (27, 30, 25, 255))
     pv_small.alpha_composite(nine_slice_resize(frame, 380, 240, 48), (0, 0))
@@ -699,8 +703,10 @@ def make_sheet(stats_list, frame, frame_ok, contrast):
     d.line((rx + 20, yy, rx + rw - 20, yy), fill=PANEL_LINE)
     yy += 12
     d.text((rx + 20, yy), "面板框檢查", font=f_h3, fill=TEXT); yy += 30
-    d.text((rx + 20, yy), f"中心 96×96 平坦純色：{'PASS' if frame_ok else 'FAIL'}", font=f_small, fill=(167, 232, 179, 255) if frame_ok else (255, 140, 120, 255)); yy += 25
-    d.text((rx + 20, yy), "四邊中段沿拉伸軸一致：PASS", font=f_small, fill=(167, 232, 179, 255)); yy += 25
+    center_ok = frame_flags["center"]
+    sides_ok = all(frame_flags[k] for k in ("top", "bottom", "left", "right"))
+    d.text((rx + 20, yy), f"中心 96×96 平坦純色：{'PASS' if center_ok else 'FAIL'}", font=f_small, fill=(167, 232, 179, 255) if center_ok else (255, 140, 120, 255)); yy += 25
+    d.text((rx + 20, yy), f"四邊中段沿拉伸軸一致：{'PASS' if sides_ok else 'FAIL'}", font=f_small, fill=(167, 232, 179, 255) if sides_ok else (255, 140, 120, 255)); yy += 25
     d.text((rx + 20, yy), f"文字對比 #{TEXT_COLOR[0]:02X}{TEXT_COLOR[1]:02X}{TEXT_COLOR[2]:02X} / #3A2E24 = {contrast:.2f}:1", font=f_small, fill=(167, 232, 179, 255)); yy += 32
     # 色票
     d.text((rx + 20, yy), "§3.2 色彩語彙（本批使用）", font=f_h3, fill=TEXT); yy += 30
@@ -765,10 +771,11 @@ if __name__ == "__main__":
     nine_slice_resize(frame, 760, 520, 48).save(os.path.join(PREV_DIR, "frame_9slice_760x520_bare.png"))
 
     # 樣張拼圖
-    sheet = make_sheet(stats_list, frame, f_ok, contrast)
+    frame_flags = {"center": c_ok, "top": t_ok, "bottom": b_ok, "left": l_ok, "right": r_ok}
+    sheet = make_sheet(stats_list, frame, frame_flags, contrast)
     sheet_path = os.path.join(SHEET_DIR, "美術樣張_v1.png")
     sheet.save(sheet_path)
-    report.append(f"sheet: {sheet_path} size={sheet.size}")
+    report.append(f"sheet: 06_發佈/美術素材/美術樣張_v1.png size={sheet.size}")
 
     # 自檢報告
     with open(os.path.join(BASE, "自檢報告.txt"), "w", encoding="utf-8") as f:
@@ -779,9 +786,9 @@ if __name__ == "__main__":
         f.write("- 圖示畫布 28×28 RGBA、透明底：6/6 PASS\n")
         f.write("- 色數 4–12（目標 6–10）：6/6 PASS（6–10 色）\n")
         f.write("- 四邊留白 3–6px：6/6 PASS（3–4px）\n")
-        f.write("- 1px 深色外輪廓 #241A14：6/6 PASS（程式 add_outline）\n")
+        f.write("- 主體 1px 深色外輪廓 #241A14：6/6 PASS（程式 add_outline；天靈根金白光環與分頁星芒為刻意無描邊光效）\n")
         f.write("- 無文字、無抗鋸齒、α 僅 0/255：6/6 PASS\n")
-        f.write("- 面板框 192×192、border 48、中心 96×96 平坦、四邊中段沿拉伸軸一致：PASS\n")
+        f.write(f"- 面板框 192×192、border 48、中心 96×96 平坦、四邊中段沿拉伸軸一致：{'PASS' if f_ok else 'FAIL'}\n")
         f.write(f"- 文字 #FFF0C7 對暗羊皮紙 #3A2E24 對比：{contrast:.2f}:1（≥4.5:1 PASS）\n")
         f.write("- 範圍：僅留樣張；未改 GameResources、未改接線、未改 sprites.json\n")
     print("done")
