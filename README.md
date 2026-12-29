@@ -1,16 +1,17 @@
 # 修仙 Mod 專案文檔（WorldBox）
 
 > 專案：WorldBox 修仙模組（代號 **XiuXianMod**）
-> 目前狀態：**計劃書 v1.0 定稿（凍結）・P0 環境打通 ✅・P1a 資料層 ✅ 實機驗收通過・P1b 行為層 ✅・P2 靈氣世界 ✅ 正式驗收完成・P3 天劫與丹藥 ✅（3-1～3-4 全部通過）・P4 宗門 ✅ 完成（4-1～4-3 全部 PASS，交付審查通過）・P5 打磨發佈 ✅ 全部完成（5-1～5-4 全 PASS；GitHub Release v1.0.0 與 Steam 工作坊 item 3863144532 已上架公開）**
-> 文件更新：2026-12-26
+> 目前狀態：**主線 P0–P5 ✅（v1.0.0 已發佈）・美術專項 M0–M5 ✅（v1.1.0 美術專項完成：44 張自繪圖示＋3 張 9-slice 面板、A1–A9 驗收完成）**
+> 文件更新：2026-12-29
 
 ---
 
-## 發佈連結（v1.0.0）
+## 發佈連結（v1.1.0 現行／v1.0.0 歷史）
 
-- **GitHub Releases**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0 （`XiuXianMod_v1.0.0.zip`，348,927 bytes，SHA256 `0cc5d7a123ccad7bb57a1491455c527fdad622d7ec63e2982b29c2f83d775e7a`）
-- **Steam 工作坊**：https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532 （item `3863144532`，已公開）
-- **原始碼倉庫**：https://github.com/chengxiwu52-sys/XiuXianMod （public，main／tag `v1.0.0`）
+- **GitHub Releases（現行 v1.1.0）**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.1.0 （`XiuXianMod_v1.1.0.zip`，SHA256 見 `06_發佈/SHA256SUMS.txt`）
+- **GitHub Releases（歷史 v1.0.0）**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0 （`XiuXianMod_v1.0.0.zip`，348,927 bytes，SHA256 `0cc5d7a123ccad7bb57a1491455c527fdad622d7ec63e2982b29c2f83d775e7a`）
+- **Steam 工作坊**：https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532 （item `3863144532`，已公開；v1.1.0 更新同一 item）
+- **原始碼倉庫**：https://github.com/chengxiwu52-sys/XiuXianMod （public，main／tags `v1.0.0`、`v1.1.0`）
 
 ---
 
@@ -26,7 +27,8 @@
 修仙Mod項目/
 ├── README.md                        ← 你在這裡（導覽）
 ├── 01_計劃書/
-│   └── 修仙Mod計劃書_v1.0_定稿.md     ← 唯一有效版本（已凍結）
+│   ├── 修仙Mod計劃書_v1.0_定稿.md     ← 主線計劃（已凍結）
+│   └── 修仙Mod_美術專項計劃書_v1.6_定稿.md ← 美術專項（v1.1.0，已定稿）
 ├── 02_審閱紀錄/
 │   ├── 01_初審意見.md                 (v0.1 審閱 → 修成 v0.2)
 │   ├── 02_二審意見.md                 (v0.2 審閱 → 修成 v0.3)
@@ -51,7 +53,8 @@
 │   ├── P3_天劫與丹藥實作筆記.md        ← P3：三劫／防誤傷快照還原／走火入魔／丹藥／法器／Save v2
 │   ├── P4_API_spike.md                ← P4 前置：go/no-go、CultureTrait／王國／戰爭 spike、100 年門檻校準
 │   ├── P4_宗門實作筆記.md              ← P4：宗門／掌門／長老內外門／師徒／四流派／宗門面板／仙緣／100 年驗收
-│   └── P5_打磨發佈實作筆記.md            ← P5：殘留修復／平衡調參／100 年＋500 年／三輪存讀／5000 人 A/B／發佈素材
+│   ├── P5_打磨發佈實作筆記.md            ← P5：殘留修復／平衡調參／100 年＋500 年／三輪存讀／5000 人 A/B／發佈素材
+│   └── 美術專項實作筆記.md              ← 美術專項 M0–M5：spike、樣張、44 圖示、9-slice、素材自檢、fallback 演練
 └── 05_原始碼/
     ├── sync_to_game.ps1               ← 編譯檢查＋同步原始碼到 <WorldBox>\Mods\XiuXianMod
     └── XiuXianMod/                    ← 模組原始碼正本（可被 NML 執行期編譯）
@@ -65,11 +68,14 @@
         ├── Content/StatusEffects/StatusRegistry.cs
         ├── Content/Powers/  PowerTab、PowerHelpers、TestPower、InspectCultivatorPower、GrantRootPower、DevAdvancePower、FastForwardPower、QiInfusePower、QiTidePower、TribulationPower、GrantPillPower、GrantArtifactPower、ViewSectPower、GrantDestinyPower
         ├── Content/UI/  CultivatorPanel.cs、SectPanel.cs
+        ├── GameResources/  Icons/ 44 PNG、UI/ 3 PNG、sprites.json
+        ├── Core/ArtAssets.cs 自訂素材載入與 fallback
         └── Locales/  cz.json(簡中)、ch.json(繁中)、en.json
 ├── 06_發佈/
 │   ├── 工作坊說明_中文.md、Workshop_Description_EN.md、發佈檢查清單.md
-│   ├── XiuXianMod_v1.0.0.zip、SHA256SUMS.txt
-│   └── 實機截圖/  01_修仙神力分頁_year101.png、02_宗門面板_year25.png、03_世界與修仙勢力_year101.png
+│   ├── XiuXianMod_v1.1.0.zip、XiuXianMod_v1.0.0.zip、SHA256SUMS.txt
+│   ├── 美術素材/  美術素材總覽_v1.1.png、素材清單.md、自檢報告_M5.txt
+│   └── 實機截圖/  v1.1_01～06（1920×1038）、01～03（v1.0.0）
 ```
 
 ---
@@ -128,6 +134,11 @@
   - **其他取證**：宗門面板第 19 年實機截圖正常渲染（掌門／流派／長老／內外門／成立年／狀態／敵對／靈脈／師徒）並點擊關閉；仙緣突破 log「必定成功（已消耗）」；autosave `map.wbax` 含 `xxm_culture_cultivation`／`xxm_sidetable`，遊戲內重載後 `宗門記錄=1`、第 103 年 `文化特質=True`（B-46 完成）；100 年每日中位數 0.259–0.925 ms、年均 0.382 ms。
   - **證據／收尾**：封存日誌 `2026-12-25_P4_100年驗收與重載_Player.log`（1,573,921 bytes）、`2026-12-25_P4_30年短試_Player.log`；`dotnet build` 0 警告 0 錯誤、同步 45 檔、`dev_test.txt` 已清、WorldBox 已關閉；技術筆記 `04_技術筆記/P4_宗門實作筆記.md`。
   - **未決／後續（2026-12-25 P4 交付審查更新，見 `02_審閱紀錄/08_P4交付審查與P5開工評估.md`）**：stretch 內鬥／分裂未做（B-05）；B-48 已釐清（師徒 `masterActorId` 已持久化、重載不會整體重配；累計計數歸零併入 B-52）；新增 B-52（宗門累計統計／war 去重未持久化，重載後 2→1、滅門／敵對歸零）、B-53（仙緣未擋非智慧生物）、B-54（`SectPanel` 硬編碼中文字串與中文摘要）、B-55（P4 100 年金丹以上佔修士 55%，P5 平衡先核對金字塔）；四流派逐一數值取證（B-49）、宗門 UI 入口差異（B-50）、懸缺衰退路徑 dev 補驗（B-51）；B-41／B-42～B-45／B-47 不變。P4 交付成立，P5 有條件 GO。
+- **美術專項 v1.1.0 ✅ 完成（2026-12-29）**：
+  - **範圍**：44 張自製 28×28 圖示（分頁、12 神力、16 靈根、8 境界、2 狀態、宗門文化、年表、3 法器）＋3 張自製 9-slice 面板貼圖（深棕木框＋金銅鉚釘＋暗羊皮紙底）；修士面板與宗門面板換框，法器接自訂裝備圖示與手持貼圖。
+  - **驗收 A1–A9**：A1 導出與量化自檢（44 圖示全 28×28 RGBA、α 0/255、色數 6–12、留白 3–5px；UI border 正確；對比 11.62:1／9.47:1）；A2 佔位字面量清零；A3 實機截圖 6 張（v1.1_01～06）；A4 舊存檔 `Territories of Clouds` 載入兩次無模組例外；A5 fallback 演練（抽掉分頁圖示 → 單筆提示並退回原版 iconSteam）；A6 總覽拼圖；A8 素材清單；F5 啟動自檢 `共=47（NML=47、檔案備援=0、失敗=0）`。
+  - **發佈**：CHANGELOG `[1.1.0]`、mod.json 1.1.0、README／LICENSE／工作坊說明同步；`XiuXianMod_v1.1.0.zip` 與 `SHA256SUMS.txt`；git tag `v1.1.0`、GitHub Release；Steam 工作坊 item `3863144532` 更新為 v1.1.0。
+  - 遺留：B-59（宗門面板 ≥3 宗門溢出，非阻擋）。
 - **P5 打磨發佈 ✅ 全部完成（2026-12-26）**：
   - 5-1 效能：5000 人 ×5 同世界 A/B 最終輪平均 −22.1%／p99 −0.6% PASS（基準視窗受負載影響如實記錄；前三輪 p99 未過已修 SectSystem 配置與更新間隔）。
   - 5-2 存讀：三輪存讀 PASS；5-3 平衡：100 年 PASS（306 人、有靈根 30.7%、天+真 0.33%）；500 年 x20 PASS（635 人、有靈根 28.2%、天+真 0.94%／全程 0.19–1.46%、品階 雜151＞異22＞真6＞天0、0 例外）。
@@ -154,7 +165,7 @@
 
 ## 文件維護規則
 
-1. **定稿凍結**：`01_計劃書` 的 v1.0 不再改。任何新想法 → `BACKLOG.md`。
+1. **定稿凍結**：`01_計劃書` 的 v1.0 主計劃與美術專項 v1.6 不再改。任何新想法 → `BACKLOG.md`。
 2. 真的必須改計劃（例如 spike 結論推翻某個假設）→ 在 `03_專案管理/變更記錄.md` 加一行，並在定稿對應章節用「【變更 YYYY-MM-DD】」標註；重大變更才升版本號（v1.1）。
 3. 每次做完一個測試／跑到一個數據 → 當天寫進 `TESTING.md`，不要靠記憶。
 4. 每週挑一小時更新 `里程碑追蹤.md`（實際 vs 估時）。

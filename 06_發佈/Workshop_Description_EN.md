@@ -1,6 +1,6 @@
 # XiuXianMod — Steam Workshop Page (English)
 
-> Version: 1.0.0 | Game: WorldBox 0.51.x (developed on 0.51.2) | Last updated: 2026-12-25
+> Version: 1.1.0 | Game: WorldBox 0.51.x (developed on 0.51.2) | Last updated: 2026-12-29
 
 ## Title
 
@@ -26,6 +26,14 @@ XiuXianMod adds a complete, hands-off cultivation ecosystem to WorldBox. You do 
 - **Cultivation Powers Tab**: Inspect Cultivator, Grant Spirit Root, Test Advance, Dev Fast-Forward, Infuse Spirit Vein, Qi Tide, Cast Tribulation, Grant Pill, Grant Artifact, View Sect, and Destiny.
 - **World Chronicle**: Breakthroughs, tribulations, sect founding, leader changes, hostility and destruction are written to the world history notifications.
 - **Three Languages**: Traditional Chinese, Simplified Chinese, English.
+
+### Art & UI (new in v1.1.0)
+
+- **44 hand-made icons** (28×28, chunky pixel-cartoon style matching vanilla grid): Cultivation tab, 12 powers, 16 spirit roots, 9 realms, Tribulation / Qi Deviation statuses, sect culture, world chronicle events, and the Flying Sword / Protective Jade Charm / Storage Pouch artifacts.
+- **Wooden panel frames**: the Cultivator and Sect panels now use a custom 9-slice "dark wood frame + brass rivets + dark parchment" skin, title plaque and dividers with clean scaling and readable contrast.
+- **Artifact visuals**: all three artifacts use custom icons in the vanilla equipment slots and a custom held sprite on the map.
+- **Missing-asset safety**: if any single custom sprite is missing, the mod logs one note and falls back to the matching vanilla icon; loading is unaffected. Startup self-check covers all 47 art assets.
+- **Screenshots**: `06_發佈/實機截圖/` contains `v1.1_01`–`v1.1_06` (powers tab with 12 icons, Cultivator panel, Sect panel, vanilla character view with cultivation traits, artifact equipment slots, Tribulation status icon).
 
 ### How to use
 
@@ -54,6 +62,7 @@ XiuXianMod adds a complete, hands-off cultivation ecosystem to WorldBox. You do 
 - **Sect panel entry**: opened via the "View Sect" cultivation power and a custom panel, not as a tab in the vanilla kingdom window.
 - **Infighting / schism**: not included in v1.0; under consideration.
 - **Legacy test saves**: minimal compatibility only; early test-format data is not guaranteed to restore.
+- **Sect overview**: 1–2 sects display fine; with 3 or more sects the overview list may overflow the panel (B-59, planned fix).
 - **Load noise**: if you have broken or outdated Workshop mods, NML may log unrelated load errors.
 
 ### Feedback
@@ -63,6 +72,11 @@ Leave a comment on the Steam Workshop page or open a GitHub Issue (include `Play
 ### Changelog
 
 See `CHANGELOG.md` or the changelog section on this page. 1.0.0 is the first full release: spirit roots, nine realms, Qi world, tribulations, pills, artifacts and sects.
+
+### Changelog
+
+- **1.1.0 (2026-12-29)**: Art pass — 44 custom icons + 3 custom 9-slice wooden panel textures, custom artifact equipment/held sprites, full asset self-check and missing-asset fallback. Gameplay values unchanged; existing saves remain compatible.
+- **1.0.0 (2026-12-25)**: first public release with spirit roots, nine realms, living Qi, tribulations, pills, artifacts and sects.
 
 ### License
 

@@ -59,6 +59,8 @@
 | P5 500 年（x20）達標：存活 635、有靈根 179（28.2%）、天+真 6（0.94%，抽樣全程 0.19–1.46%）、品階 雜151＞異22＞真6＞天0、境界 88/58/23/4/2、P4 回歸全 PASS、0 例外；5000 人 ×5 同世界 A/B 最終輪 avg −22.1%／p99 −0.6% PASS（修 SectSystem 容器重用＋更新間隔 30→180 日；基準受負載影響如實記錄） | 2026-12-25_P5_500年_達標_Player.log、2026-12-25_P5_5000人x5_同世界AB_達標_Player.log；zip 348,927 bytes SHA256 0cc5d7a1… | 2026-12-26 |
 | P5 上架：GitHub Release v1.0.0 已發佈（asset 348,927 bytes，下載 SHA256 與 SHA256SUMS 一致）；Steam 工作坊 item `3863144532` 由 NML 遊戲內上傳，預設隱藏→Steam 內建瀏覽器改公開；Steam API `result=1`、`visibility=0`、`file_size=949354`；匿名 HTTP 200 | https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0 、https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532 | 2026-12-26 |
 
+| 美術 v1.1.0：44 張自製 28×28 圖示＋3 張 9-slice UI（PPU=100）由 `ArtAssets`／NML 載入，缺檔退回原版圖示；啟動自檢 47/47，A5 抽圖演練僅 1 筆提示並退回 `ui/icons/iconSteam`，模組例外 0 | `06_發佈/美術素材/自檢報告_M5.txt`、`04_技術筆記/美術專項實作筆記.md`、M5 實機日誌 | 2026-12-29 |
+
 ## 待驗證清單（對應 P1a 之後）
 
 - [x] ~~出生事件能不能決定新生兒靈根~~ → ✅ 能：Postfix `BabyMaker.makeBaby`（NML 1.2.1 無 listener API → 直接走 Harmony）
@@ -82,3 +84,4 @@
 - `P4_API_spike.md` — P4 前置：go/no-go 裁決、CultureTrait 動態註冊與王國／領袖／戰爭／頭銜 API spike、100 年 50/10/12% 門檻校準（2026-12-25）
 - `P4_宗門實作筆記.md` — P4 宗門：SectSystem／SectPanel／神力／四流派／師徒／年表、100 年 ×5 驗收數據（4-1～4-3 PASS）、重載補驗與踩坑（2026-12-25）
 - `P5_打磨發佈實作筆記.md` — P5 打磨發佈：P4 遺留修復（B-43/45/47/51/52/53/54/55）、逐階突破倍率與靈根軟上限、100 年／500 年平衡、三輪存讀、5000 人 A/B、發佈素材、GitHub Release 與 Steam 工作坊上架驗證（2026-12-26）
+- `美術專項實作筆記.md` — 美術專項 M0–M5：NML sprite 鍵與 sprites.json、樣張、M2 分頁／神力 13 張、M3 靈根／境界／狀態／文化／年表 28 張、M4 法器 3 張＋面板 9-slice 3 張、M5 全量自檢／fallback／發佈（2026-12-26～29）

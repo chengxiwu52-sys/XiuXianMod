@@ -195,50 +195,68 @@ namespace XiuXianMod.Core
             ModClass.LogWarning(LogTag + " " + pMessage);
         }
 
-        /// <summary>M0 自檢：逐個測試鍵回報 NML 資源／檔案備援命中情況（正式版可移除呼叫）。</summary>
-        public static void LogM0SelfCheck()
+        /// <summary>M5 素材自檢（F5）：啟動時掃描 GameResources/Icons 與 UI 全部 PNG，逐一取圖並快取（NML／檔案備援只載一次），只輸出彙總。</summary>
+        public static void LogAssetSelfCheck()
         {
-            string[] keys =
+            try
             {
-                XiuXianConfig.TabIconPath,
-                XiuXianConfig.PowerTestIconPath,
-                XiuXianConfig.RootHeavenFireIconPath,
-                XiuXianConfig.RealmQiIconPath,
-                XiuXianConfig.StatusTribulationIconPath,
-                XiuXianConfig.LogBreakthroughIconPath,
-                XiuXianConfig.ArtifactFlyingSwordIconPath,
-                XiuXianConfig.PanelFrameKey,
-                XiuXianConfig.PanelHeaderKey,
-                XiuXianConfig.PanelDividerKey,
-            };
-            for (int i = 0; i < keys.Length; i++)
-            {
-                string key = keys[i];
-                Sprite s = null;
-                string source = "失敗";
-                try
+                string root = Path.GetDirectoryName(Application.dataPath);
+                string resRoot = Path.Combine(Path.Combine(Path.Combine(root, "Mods"), XiuXianConfig.ModName), "GameResources");
+                string[] dirs = { "Icons", "UI" };
+                int total = 0;
+                int nmlCount = 0;
+                int fileCount = 0;
+                int failCount = 0;
+                var missing = new List<string>();
+                for (int d = 0; d < dirs.Length; d++)
                 {
-                    s = SpriteTextureLoader.getSprite(key);
-                    if (s != null)
+                    string dir = Path.Combine(resRoot, dirs[d]);
+                    if (!Directory.Exists(dir))
                     {
-                        source = "NML";
+                        continue;
+                    }
+                    string[] files = Directory.GetFiles(dir, "*.png");
+                    Array.Sort(files, StringComparer.Ordinal);
+                    for (int i = 0; i < files.Length; i++)
+                    {
+                        string key = dirs[d] + "/" + Path.GetFileNameWithoutExtension(files[i]);
+                        total++;
+                        Sprite s = null;
+                        try
+                        {
+                            s = SpriteTextureLoader.getSprite(key);
+                        }
+                        catch (Exception e)
+                        {
+                            WarnOnce("selfcheck-nml:" + key, key + " 自檢 NML 例外：" + e.Message);
+                        }
+                        if (s != null)
+                        {
+                            nmlCount++;
+                            continue;
+                        }
+                        s = TryCustom(key);
+                        if (s != null)
+                        {
+                            fileCount++;
+                        }
+                        else
+                        {
+                            failCount++;
+                            missing.Add(key);
+                        }
                     }
                 }
-                catch (Exception e)
+                ModClass.LogInfo(LogTag + " 素材自檢 共=" + total + "（NML=" + nmlCount +
+                    "、檔案備援=" + fileCount + "、失敗=" + failCount + "）");
+                if (failCount > 0)
                 {
-                    WarnOnce("selfcheck-nml:" + key, key + " 自檢 NML 例外：" + e.Message);
+                    WarnOnce("selfcheck-fail", "素材自檢失敗 " + failCount + " 張：" + string.Join("、", missing.ToArray()));
                 }
-                if (s == null)
-                {
-                    s = _fileSprites.ContainsKey(key) ? _fileSprites[key] : null;
-                    if (s != null)
-                    {
-                        source = "檔案備援";
-                    }
-                }
-                ModClass.LogInfo(LogTag + " M0自檢 key=" + key + " 來源=" + source +
-                    " 尺寸=" + (s != null ? s.rect.width + "x" + s.rect.height : "（無）") +
-                    " border=" + (s != null ? s.border.ToString() : "（無）"));
+            }
+            catch (Exception e)
+            {
+                WarnOnce("selfcheck-ex", "素材自檢例外：" + e.Message);
             }
         }
     }

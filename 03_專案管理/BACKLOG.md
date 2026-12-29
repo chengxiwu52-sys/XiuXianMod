@@ -34,7 +34,7 @@
 
 | 編號 | 日期 | 類別 | 內容 | 為什麼 | 優先級 |
 |---|---|---|---|---|---|
-| B-19 | 2026-12-23 | 內容 | **替換 P0 暫用圖示**：分頁目前借原版 `ui/icons/iconSteam`、測試神力借 `ui/icons/iconAttack`；`icon.png` 暫用 ModTemplate 圖示 | P0 只求環境打通，美術留到 P5 | ★ |
+| B-19 | 2026-12-23 | 內容 | ✅ 已完成（2026-12-29，v1.1.0 美術專項）：模組圖示 `icon.png` 已為自製仙山宗門圖；模組內 44 張圖示（分頁、12 神力、16 靈根、8 境界、2 狀態、宗門文化、年表、3 法器）＋3 張 9-slice 面板全部自繪入庫，`GameResources/` 共 47 檔＋`sprites.json`；佔位字面量清零（A2），實機自檢 47/47。※ 原內容：替換 P0 暫用圖示… | P0 只求環境打通，美術留到 P5 | ✅ 已完成 |
 | B-20 | 2026-12-23 | 其他 | **模組作者名／UID**：`mod.json` 暫用 `author=cheng`（UID `CHENG_XIUXIANMOD`），上架前可換成想用的作者名 | 暫定值，改名後舊存檔識別可能要注意 | ★ |
 | B-21 | 2026-12-23 | 其他 | **考慮停用舊工作坊模組「全文明种族版中文名(修仙版)」**：它**不在 `Mods`**，而是 Steam 工作坊訂閱的 `steamapps\workshop\content\1206560\3526417737`（mod.json name=`全文明种族版中文名(修仙版)`、NML mod id `一米_中文名`、`disabled: false`）。新版 NML 下 `Code\Patches\*.cs` 編譯失敗（`NeoModLoader.General.Event` 不存在、`WarStartHandler`／`WarStartListener` 找不到），每次啟動 log 都有 15 行編譯錯誤；**2026-12-23 01:11 啟動仍出現（log 499–513 行）**。要清掉需在遊戲模組列表停用它，或 Steam 取消訂閱（與本模組無關） | 保持 Player.log 乾淨 | ★ |
 | B-22 | 2026-12-23 | 技術 | **`Mods` 內另有修仙大修「太上仙天录 1.0(灵界篇)」（模組 id `XIAN_TU`，v0.91）**：目前 NML `mod_compile_records.json` 為 `disabled: true`（不會載入）。定稿 §1.3 明確不與修仙大修並用；它跑大量 Harmony patch、trait id 用 `Xiuxian…` 前綴（`XiuxianLiuyi1`…）、資料夾內帶 `bin/obj/.vs`。→ 動作：① 保持停用，本模組測試／上架期間不要同時啟用；② 本模組未來的 trait／status／power id 避免用通用 `xiuxian_` 前綴，改用專屬前綴（如 `xxm_` 或 `chengxx_`） | 避免 id 撞名、數值打架與 log 噪音（與定稿 §1.3 一致） | ★★ |
@@ -44,7 +44,7 @@
 | B-26 | 2026-12-24 | 技術 | **`MapBox.startTheGame` Harmony鉤子實際沒被呼叫**（已補丁但 SmoothLoader 委派可能早於模組載入快取）：目前靠 `SideTableSystem.EnsureWorld()` 惰性檢查（MapBox 參照／uid 變動就 Reload）實測有效。要嘛確認 `MapBox.clearWorld` 是否也被繞過，要嘛改攔真正會被呼叫的方法 | 避免「以為有 hook、其實靠 fallback」 | ★★ |
 | B-27 | 2026-12-24 | 內容／UI | **賜予靈根指定選單**：目前只有「洗髓重抽（依定稿機率表，可能抽到無靈根）」；之後可加指定靈根品階／五行的神力選單（開發測試用） | 測試各靈根時不用一直重抽賭天靈根 0.1% | ★★ |
 | B-28 | 2026-12-24 | 技術 | **`DevAdvancePower` 測試推進神力清理**：P1a 暫用（每次 +100 修為、不判成功率、直接升階、大乘圓滿掛渡劫 status）；P1b 有正式 `CultivationSystem` 與 `FastForwardTool` 後移除或改為 dev-only | 避免玩法邏輯留在測試神力裡 | ★★ |
-| B-29 | 2026-12-24 | 內容／UI | **修士面板美術／原版風格化**：目前是自建 Canvas 的簡樸深棕底＋文字（因 NML `CreateEmptyWindow` 的 `windows/empty` prefab 是「未找到」佔位模板且 `WindowAsset.get_hovering_icons` 為 null 會讓原版 `HoveringBgIconManager` 拋 NRE）；P5 美術階段可換成正式卷軸風格面板與自訂圖示 | 目前功能可用、外觀簡樸 | ★ |
+| B-29 | 2026-12-24 | 內容／UI | ✅ 已完成（2026-12-29，v1.1.0）：修士面板與宗門面板換用自製「深棕木框＋金銅鉚釘＋暗羊皮紙底」9-slice 外框、標題木匾與分隔線，M4／M5 實機截圖與 9-slice 無變形取證；原版 prefab 不可用原因保留於技術筆記。※ 原內容：修士面板美術／原版風格化… | 目前功能可用、外觀簡樸 | ✅ 已完成 |
 | B-30 | 2026-12-24 | 技術 | **NML 分頁多分組點擊問題**：分 `test`／`cultivation` 兩組時上方一排按鈕點不動；已改單一分組 `cultivation`（4 顆 2×2）。待下次啟動實測確認；若單組仍不行，再看 NML `WrappedPowersTab.UpdateLayout` 或改把 P0 測試神力收成 dev-only | 神力按鈕都要能點 | ★★ |
 | B-31 | 2026-12-24 | 技術／驗收 | **原版速度選單最高只有 ×5（¼／½／1／2／3／4／5），沒有 ×8**。**已決（2026-12-24）**：P2 2-3 與 P5 5-1 一律改「**5000 人原版 ×5 速度 300 秒**」，frame time 平均 ≤ +10%、p99 ≤ +20%；模組 dev ×10 只列長時間平衡／壓力測試，不作原版速度 frame time 驗收。已同步 TESTING 2-3／5-1、效能基線、里程碑；計劃書 v1.0 凍結原文保留，當前口徑以 TESTING 為準 | 驗收方法可執行 | ✅ 已決 |
 | B-32 | 2026-12-24 | 玩法 | **境界被動未做**：P1b 目前只有境界 trait、突破成功率、壽元延長。**已決（2026-12-24）：延後，不擋 P2**——P2 只做「練氣吐納＝修士面板顯示所在格靈氣」（靈氣 API 附帶項）；其餘被動（移速、攻擊、生命、瀕死保命、宗門資格等）按階段移 P3 戰鬥／天劫與 P4 宗門再做。P1b 驗收不含境界被動，已驗收的突破／壽元／trait 不受影響 | 階段項目對齊；不擋 P2 進場 | ➡️ 已決：延後 |

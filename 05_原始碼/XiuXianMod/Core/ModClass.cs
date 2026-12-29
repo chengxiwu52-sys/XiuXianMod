@@ -143,8 +143,8 @@ namespace XiuXianMod.Core
                         " cultureTrait=" + cultureTraitOk);
                 }
 
-                // 美術專項 M0：逐個測試鍵回報 NML 資源／檔案備援命中情況（見 04_技術筆記/美術專項實作筆記.md）。
-                ArtAssets.LogM0SelfCheck();
+                // 美術專項 M5：啟動時自檢全部 44 圖示＋3 面板貼圖（NML 資源／檔案備援命中一次並快取，見美術專項實作筆記）。
+                ArtAssets.LogAssetSelfCheck();
             }
             catch (Exception e)
             {

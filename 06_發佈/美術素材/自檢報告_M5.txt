@@ -1,0 +1,39 @@
+XiuXianMod 美術專項 v1.1.0 自檢報告（2026-12-29，M5 定稿）
+========================================================
+
+[1] 圖示全量（GameResources/Icons）
+  數量：44/44 張；尺寸：全部 28x28 RGBA；Alpha：全部僅 0/255（硬邊）
+  色數：min=6 max=12 平均=8.52（規格 4–12）
+  留白：3–6px 全數符合（實際分布 3–5px）；例外=0 筆 
+  PASS
+
+[2] 面板 UI（GameResources/UI）
+  xxm_panel_frame.png: 192x192 RGBA 1906 bytes
+  xxm_panel_header.png: 256x64 RGBA 800 bytes
+  xxm_panel_divider.png: 128x8 RGBA 225 bytes
+  xxm_panel_frame.png border=(48,48,48,48)；xxm_panel_header.png border=(40,16,40,16)；xxm_panel_divider.png border=(8,0,8,0)
+  sprites.json：Default PixelsPerUnit=1 / Pivot 0.5；Specific 3 筆 PPU=100、Pivot 0.5、border 同上
+
+[3] 素材總體積：21471 bytes（≈21.0 KB，門檻 <200 KB） PASS
+
+[4] 9-slice 與文字對比（A6）
+  實機 log（M4 留存）：修士面板／宗門面板 frame/header/divider 皆 ppu=100 multiplier=1、frame=9-slice；
+  M5 重拍 v1.1_02／v1.1_03：760x520、860x640 木框角花與鉚釘無拉伸變形、文字全在框內。
+  正文色 (1,0.94,0.78) vs 羊皮紙底 (58, 46, 36): 11.62:1（>=4.5:1）
+  標題色 (1,0.88,0.55) vs 標題匾底 (75, 47, 26): 9.47:1（>=4.5:1）
+
+[5] 佔位清零（A2）
+  XiuXianConfig.cs 僅 4 個 Fallback* 常數（原版 ui/icons/iconSteam、ui/icons/iconAttack、iconImmortal、culture_trait_youth_reverence）；
+  無 iconFire、無 PanelIconPath；其他 .cs 無 "Icons/ 佔位字面量。PASS
+
+[6] 啟動自檢（F5/A8）
+  ModClass OnModLoad 呼叫 ArtAssets.LogAssetSelfCheck 一次掃描 47 檔並快取（NML 命中 47、檔案備援 0、失敗 0）；
+  實機 log：[美術] 素材自檢 共=47（NML=47、檔案備援=0、失敗=0）；無新增每幀邏輯。PASS
+
+[7] Fallback 實測（A5/F3）
+  將 Mods 內 Icons/xxm_tab_xiuxian.png 改名後重啟：log 只 1 次「自訂圖不存在（NML 與檔案備援皆失敗）」，
+  分頁正常載入並退回原版 ui/icons/iconSteam（截圖 2026-12-29_M5_A5_tab圖示缺失fallback_原版iconSteam.png），XiuXianMod Exception=0；
+  還原後 SHA256=CE8E8CA88893F13F2756972B0BFFB01C4464C7D50CAD44BA7962258EAC664EE6，與來源一致。PASS
+
+[8] 產生器可重現（M4 複審）
+  gen_m4_icons.py 於乾淨暫存目錄重跑，3 法器＋3 UI＋自檢報告＋總覽共 8/8 檔 SHA256 與版控相同。PASS
