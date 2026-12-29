@@ -545,3 +545,33 @@
 - GitHub：repo public `chengxiwu52-sys/XiuXianMod`，main／tag `v1.0.0` 已推送（commit `96f45059b21c4d57cf5f34104a0800e7a77ba560`）；Release `https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0` 已發佈（2026-12-26 03:21 HKT；`draft=false`、`prerelease=false`），附件 `XiuXianMod_v1.0.0.zip` 348,927 bytes，下載驗證 SHA256 = `0cc5d7a123ccad7bb57a1491455c527fdad622d7ec63e2982b29c2f83d775e7a`（與 `SHA256SUMS.txt` 一致）。
 - Steam 工作坊：遊戲內 NML 模組列表連點 `XiuXianMod` 圖示 8 次 →「Steam 創意工坊」→ 上傳模組（選 Gameplay／Traits／Civilizations／Items／UI & QoL，填英文 changelog）；Steam 日誌 `Upload finished OK (FileID 3863144532)`（04:23:21 HKT）。新建時預設隱藏，已用 Steam 用戶端內建瀏覽器登入 `chengxiwu52` 開啟物品頁，把可見性改為公開；`GetPublishedFileDetails` 回 `result=1`、`visibility=0`、`title=XiuXianMod`、`file_size=949354`、`time_created=1798230200`（04:23:20 HKT）、`banned=0`、tags `Mod, AI-Made, Gameplay, Traits, Civilizations, Items, UI & QoL`；匿名 HTTP `GET https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532` 回 `200`，`<title>Steam Workshop::XiuXianMod</title>`。
 - 未做／可選後續：未做退訂／重訂或第二乾淨帳號訂閱載入回歸；工作坊頁目前為 NML 自動帶入的 `mod.json` 簡介＋AI 披露＋ModLoader 連結，未貼完整雙語文案或上傳 3 張截圖；已列入 P5 技術筆記 §6／§8。詳見 `06_發佈/發佈檢查清單.md`。
+
+---
+
+## 八、美術專項 v1.1.0 驗收與發佈紀錄（2026-12-29）
+
+> 計劃書：`01_計劃書/修仙Mod_美術專項計劃書_v1.6_定稿.md`；明細：`06_發佈/美術素材/自檢報告_M5.txt`、`04_技術筆記/美術專項實作筆記.md` M5 章。
+
+### 8-1 驗收 A1–A9 結果
+
+| 項目 | 結果 | 證據／數據 |
+|---|---|---|
+| A1 導出與量化自檢 | ✅ PASS | 44 圖示全 28×28 RGBA、alpha 僅 0/255、色數 6–12（平均 8.52）、留白 3–5px、例外 0；UI frame 192×192 border 48（1906 B）、header 256×64 border 40/16（800 B）、divider 128×8 border 8/0（225 B）；sprites.json Default PPU=1 pivot 0.5、Specific 3 筆 PPU=100 pivot 0.5；總體積 21,471 bytes（≈21 KB）；正文對比 11.62:1、標題對比 9.47:1 |
+| A2 佔位字面量清理 | ✅ PASS | `XiuXianConfig.cs` 僅餘 4 個 `Fallback*` 常數，無 `iconFire`／`PanelIconPath`；其他 `.cs` 無 `"Icons/` 佔位字面量 |
+| A3 實機截圖 | ✅ PASS | 6 張 1920×1038：`06_發佈/實機截圖/v1.1_01`～`v1.1_06`（分頁與 12 神力、修士面板＋三法器、宗門面板、原版角色檢視修仙性狀、法器裝備欄三件、渡劫狀態圖示）；1920×1080 原檔歸檔 `03_專案管理/實機截圖/2026-12-29_M5_01～05` |
+| A4 實機回歸 | ✅ PASS（附限制） | 重啟遊戲載入舊存檔 `Territories of Clouds` 兩次成功，`XiuXianMod Exception=0`；全 log 僅 4 條已知啟動雜訊；v1.1.0 自動存檔寫回 6 次；測試期間誤點靈脈灌注一次（存檔已標測試存檔）。未另建全新世界：新世界起始流程與 v1.0 相同、素材載入自檢涵蓋 47 項，列如實限制 |
+| A5 fallback 演練 | ✅ PASS | 改名抽掉 `Icons/xxm_tab_xiuxian.png` 重啟：僅 1 筆 `[美術] Icons/xxm_tab_xiuxian 自訂圖不存在（NML 與檔案備援皆失敗）`、`素材自檢 共=46（NML=46、檔案備援=0、失敗=0）`；分頁退回原版 `ui/icons/iconSteam`、模組例外 0；還原後 SHA256=`CE8E8CA88893F13F2756972B0BFFB01C4464C7D50CAD44BA7962258EAC664EE6` 與來源一致；截圖 `03_專案管理/實機截圖/2026-12-29_M5_A5_tab圖示缺失fallback_原版iconSteam.png` |
+| A6 素材總覽 | ✅ PASS | `06_發佈/美術素材/美術素材總覽_v1.1.png`（1680×1466，44 圖示 4×＋3 UI 9-slice 示意＋對比與體積） |
+| A7 文件／版本同步 | ✅ PASS | `CHANGELOG.md` `[1.1.0] - 2026-12-29`；`mod.json` v1.1.0；`README.md`、`LICENSE`、`BACKLOG.md`（B-19／B-29 ✅、B-59 留存）、`變更記錄.md`、`里程碑追蹤.md`、`04_技術筆記/README.md`、`美術專項實作筆記.md`、`06_發佈/發佈檢查清單.md`、工作坊說明中／英同步 |
+| A8 素材清單 | ✅ PASS | `06_發佈/美術素材/素材清單.md`（47 檔用途／設計理念／授權） |
+| A9 發佈 | ✅ PASS | 見 8-2 |
+
+### 8-2 發佈與驗證（2026-12-29）
+
+- **建置／自檢**：`sync_to_game.ps1 -Build` 0 警告 0 錯誤、94 檔同步；重啟後 log `[美術] 素材自檢 共=47（NML=47、檔案備援=0、失敗=0）`；F5 `LogAssetSelfCheck()` 取代舊 M0 清單。
+- **打包**：`06_發佈/XiuXianMod_v1.1.0.zip` 388,946 bytes、96 檔（94 同步檔＋根目錄 `LICENSE`／`CHANGELOG.md`；44 圖示＋3 UI＋`sprites.json` 全在包內；排除 bin/obj/pdb/dev_test）；`06_發佈/_stage/XiuXianMod` 重建 96 檔；`SHA256SUMS.txt` 保留 v1.0.0 行、新增 v1.1.0 行 `8dd758edb427af768b4670a3bce8d11dcfa25654d57cb21ddf2d67e2f9fab66a`。
+- **Git**：commit `9bb9285`（M5: 美術專項整合驗收與 v1.1.0 發佈素材）推送到 `origin/main`；annotated tag `v1.1.0` 已推送。
+- **GitHub Release**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.1.0 （release id 502584215，`draft=false`、`prerelease=false`）；附件 `XiuXianMod_v1.1.0.zip` 388,946 bytes、`state=uploaded`；由 Release URL 匿名下載重算 SHA256=`8dd758edb427af768b4670a3bce8d11dcfa25654d57cb21ddf2d67e2f9fab66a` 一致；Release 頁面 HTTP 200；v1.0.0 Release 不覆蓋。
+- **Steam 工作坊**：同一 item `3863144532` 以 NML 遊戲內「管理模組 → XiuXianMod 圖示連點 8 次 → Steam 創意工坊 → 更新 → 輸入 ID 3863144532 → 更新模組」更新；標籤 `Gameplay, Traits, Civilizations, Items, UI & QoL`；AI 披露 `AI-Made`（AI 製作＋貼圖／素材）；上傳完成（2026-12-29 23:31 HKT）。Steam API `GetPublishedFileDetails`：`result=1`、`title=XiuXianMod`、`file_size=1005291`（v1.0.0 949,354，增加 55,937）、`time_updated=1798558318`、`visibility=0`（公開）、`banned=0`、`consumer_app_id=1206560`；描述長度 529 字（NML 由 `mod.json` v1.1.0 自動更新簡介）。NML「上傳完成」截圖 `03_專案管理/實機截圖/2026-12-29_M5_A9_Steam工作坊更新完成.png`；表單標籤截圖 `..._M5_A9_工作坊更新表單與標籤.png`；API 摘要 `03_專案管理/實機日誌/2026-12-29_M5_A9_工作坊更新_API.txt`。WorldBox 已關閉。
+- **B-58 未完成部分（如實記錄）**：工作坊頁面本次由 NML 更新自動刷新 `mod.json` 簡介；未另以手動方式貼上完整雙語長文案或上傳 `v1.1_01`～`v1.1_06` 至工作坊相冊（需 Steam 內建瀏覽器逐頁操作）。列可選品質補強，不影響 item 更新與可訂閱狀態。
+- **限制／遺留**：B-59 宗門面板 ≥3 宗門總覽溢出（既有 P4 設計）；`v1.1_02`／`v1.1_03` 底部有橘色神力提示字、`v1.1_06` 由 M3 截圖裁切（非阻擋）；A4 未另跑全新世界（見 8-1）。

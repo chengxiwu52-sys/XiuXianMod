@@ -8,7 +8,7 @@
 
 ## 發佈連結（v1.1.0 現行／v1.0.0 歷史）
 
-- **GitHub Releases（現行 v1.1.0）**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.1.0 （`XiuXianMod_v1.1.0.zip`，SHA256 見 `06_發佈/SHA256SUMS.txt`）
+- **GitHub Releases（現行 v1.1.0）**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.1.0 （`XiuXianMod_v1.1.0.zip`，388,946 bytes，SHA256 `8dd758edb427af768b4670a3bce8d11dcfa25654d57cb21ddf2d67e2f9fab66a`）
 - **GitHub Releases（歷史 v1.0.0）**：https://github.com/chengxiwu52-sys/XiuXianMod/releases/tag/v1.0.0 （`XiuXianMod_v1.0.0.zip`，348,927 bytes，SHA256 `0cc5d7a123ccad7bb57a1491455c527fdad622d7ec63e2982b29c2f83d775e7a`）
 - **Steam 工作坊**：https://steamcommunity.com/sharedfiles/filedetails/?id=3863144532 （item `3863144532`，已公開；v1.1.0 更新同一 item）
 - **原始碼倉庫**：https://github.com/chengxiwu52-sys/XiuXianMod （public，main／tags `v1.0.0`、`v1.1.0`）
@@ -137,7 +137,7 @@
 - **美術專項 v1.1.0 ✅ 完成（2026-12-29）**：
   - **範圍**：44 張自製 28×28 圖示（分頁、12 神力、16 靈根、8 境界、2 狀態、宗門文化、年表、3 法器）＋3 張自製 9-slice 面板貼圖（深棕木框＋金銅鉚釘＋暗羊皮紙底）；修士面板與宗門面板換框，法器接自訂裝備圖示與手持貼圖。
   - **驗收 A1–A9**：A1 導出與量化自檢（44 圖示全 28×28 RGBA、α 0/255、色數 6–12、留白 3–5px；UI border 正確；對比 11.62:1／9.47:1）；A2 佔位字面量清零；A3 實機截圖 6 張（v1.1_01～06）；A4 舊存檔 `Territories of Clouds` 載入兩次無模組例外；A5 fallback 演練（抽掉分頁圖示 → 單筆提示並退回原版 iconSteam）；A6 總覽拼圖；A8 素材清單；F5 啟動自檢 `共=47（NML=47、檔案備援=0、失敗=0）`。
-  - **發佈**：CHANGELOG `[1.1.0]`、mod.json 1.1.0、README／LICENSE／工作坊說明同步；`XiuXianMod_v1.1.0.zip` 與 `SHA256SUMS.txt`；git tag `v1.1.0`、GitHub Release；Steam 工作坊 item `3863144532` 更新為 v1.1.0。
+  - **發佈**：CHANGELOG `[1.1.0]`、mod.json 1.1.0、README／LICENSE／工作坊說明同步；`XiuXianMod_v1.1.0.zip`（388,946 bytes、96 檔、SHA256 `8dd758ed…f9fab66a`）；commit `9bb9285`、tag `v1.1.0` 推送；GitHub Release v1.1.0（下載 SHA 一致）；Steam 工作坊 item `3863144532` 更新（file_size 1005291、visibility=0、AI-Made）。
   - 遺留：B-59（宗門面板 ≥3 宗門溢出，非阻擋）。
 - **P5 打磨發佈 ✅ 全部完成（2026-12-26）**：
   - 5-1 效能：5000 人 ×5 同世界 A/B 最終輪平均 −22.1%／p99 −0.6% PASS（基準視窗受負載影響如實記錄；前三輪 p99 未過已修 SectSystem 配置與更新間隔）。
