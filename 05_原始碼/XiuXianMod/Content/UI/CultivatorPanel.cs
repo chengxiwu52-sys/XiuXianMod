@@ -23,6 +23,7 @@ namespace XiuXianMod.Content.UI
     {
         private static GameObject _canvasGo;
         private static GameObject _panelGo;
+        private static Text _titleText;
         private static Text _text;
 
         public static void Show(Actor pActor)
@@ -37,12 +38,13 @@ namespace XiuXianMod.Content.UI
                 ModClass.LogInfo("[修士面板] " + info.Replace("\r", "").Replace("\n", " ｜ "));
 
                 EnsureUi();
-                if (_text == null || _panelGo == null)
+                if (_text == null || _titleText == null || _panelGo == null)
                 {
                     ModClass.LogError("[修士面板] UI 尚未建立成功，無法顯示面板");
                     return;
                 }
-                _text.text = "【" + LM.Get(Keys.WindowCultivatorTitle) + "】\n" + info + "\n" + LM.Get(Keys.PanelCloseHint);
+                _titleText.text = "【" + LM.Get(Keys.WindowCultivatorTitle) + "】";
+                _text.text = info + "\n" + LM.Get(Keys.PanelCloseHint);
                 _panelGo.SetActive(true);
                 _panelGo.transform.SetAsLastSibling();
                 ModClass.LogInfo("[修士面板] 面板已顯示（自建 Canvas）");
@@ -285,9 +287,37 @@ namespace XiuXianMod.Content.UI
             return null;
         }
 
+        private static Image CreateSlicedImage(Transform pParent, string pGoName, string pKey,
+            Vector2 pAnchorMin, Vector2 pAnchorMax, Vector2 pOffsetMin, Vector2 pOffsetMax, string pPanelLabel)
+        {
+            Sprite sp = ArtAssets.Get(pKey, null);
+            if (sp == null)
+            {
+                ModClass.LogWarning(ArtAssets.LogTag + "[" + pPanelLabel + "] " + pKey + " 載入失敗，略過裝飾");
+                return null;
+            }
+            GameObject go = new GameObject(pGoName);
+            go.transform.SetParent(pParent, false);
+            RectTransform rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = pAnchorMin;
+            rt.anchorMax = pAnchorMax;
+            rt.offsetMin = pOffsetMin;
+            rt.offsetMax = pOffsetMax;
+            Image img = go.AddComponent<Image>();
+            img.sprite = sp;
+            img.type = Image.Type.Sliced;
+            img.color = Color.white;
+            img.pixelsPerUnitMultiplier = ArtAssets.UiSliceMultiplier(sp);
+            img.raycastTarget = false;
+            ModClass.LogInfo(ArtAssets.LogTag + "[" + pPanelLabel + "] 已套 9-slice：" + pKey +
+                " border=" + sp.border.ToString() + " ppu=" + sp.pixelsPerUnit.ToString("0.##") +
+                " multiplier=" + img.pixelsPerUnitMultiplier.ToString("0.##"));
+            return img;
+        }
+
         private static void EnsureUi()
         {
-            if (_canvasGo != null && _panelGo != null && _text != null)
+            if (_canvasGo != null && _panelGo != null && _text != null && _titleText != null)
             {
                 return;
             }
@@ -307,7 +337,7 @@ namespace XiuXianMod.Content.UI
                 canvas.sortingOrder = 9000;
                 _canvasGo.AddComponent<GraphicRaycaster>();
 
-                // 面板背景（暖棕羊皮紙色，細金邊；掛 Button 讓點面板即可關閉）
+                // 面板（760×520）：美術專項 M4 套 9-slice 木框＋標題匾＋底部金飾線；取不到時退回深棕純色＋金邊
                 _panelGo = new GameObject("XiuXianPanel");
                 _panelGo.transform.SetParent(_canvasGo.transform, false);
                 RectTransform prt = _panelGo.AddComponent<RectTransform>();
@@ -319,15 +349,17 @@ namespace XiuXianMod.Content.UI
 
                 Image bg = _panelGo.AddComponent<Image>();
                 bg.raycastTarget = true;
-                // 美術專項 M0：背景先試掛 9-slice 木框（UI/xxm_panel_frame）；取不到就維持原本純色＋描邊。
                 Sprite frame = ArtAssets.Get(XiuXianConfig.PanelFrameKey, null);
-                if (frame != null)
+                bool hasFrame = frame != null;
+                if (hasFrame)
                 {
                     bg.sprite = frame;
                     bg.type = Image.Type.Sliced;
                     bg.color = Color.white;
+                    bg.pixelsPerUnitMultiplier = ArtAssets.UiSliceMultiplier(frame);
                     ModClass.LogInfo(ArtAssets.LogTag + "[修士面板] 背景已套 9-slice：" + XiuXianConfig.PanelFrameKey +
-                        " border=" + frame.border.ToString());
+                        " border=" + frame.border.ToString() + " ppu=" + frame.pixelsPerUnit.ToString("0.##") +
+                        " multiplier=" + bg.pixelsPerUnitMultiplier.ToString("0.##"));
                 }
                 else
                 {
@@ -354,19 +386,58 @@ namespace XiuXianMod.Content.UI
                     catch { }
                 });
 
-                // 內文 Text
+                // 標題匾（上，30..86）與底部金飾線（下，30..38）：M4 新接；raycastTarget=false 不影響點面板關閉
+                float headerInset = 30f;
+                float headerTop = 30f;
+                float headerH = 56f;
+                if (hasFrame)
+                {
+                    CreateSlicedImage(_panelGo.transform, "XiuXianPanelHeader", XiuXianConfig.PanelHeaderKey,
+                        new Vector2(0f, 1f), new Vector2(1f, 1f),
+                        new Vector2(headerInset, -(headerTop + headerH)), new Vector2(-headerInset, -headerTop),
+                        "修士面板");
+                    CreateSlicedImage(_panelGo.transform, "XiuXianPanelDivider", XiuXianConfig.PanelDividerKey,
+                        new Vector2(0f, 0f), new Vector2(1f, 0f),
+                        new Vector2(70f, 30f), new Vector2(-70f, 38f),
+                        "修士面板");
+                }
+
+                // 標題文字（壓在標題匾上，置中）
+                float titleTop = hasFrame ? headerTop : 16f;
+                float titleH = hasFrame ? headerH : 38f;
+                float titleInset = hasFrame ? headerInset + 18f : 34f;
+                GameObject titleGo = new GameObject("XiuXianPanelTitle");
+                titleGo.transform.SetParent(_panelGo.transform, false);
+                RectTransform trt = titleGo.AddComponent<RectTransform>();
+                trt.anchorMin = new Vector2(0f, 1f);
+                trt.anchorMax = new Vector2(1f, 1f);
+                trt.offsetMin = new Vector2(titleInset, -(titleTop + titleH));
+                trt.offsetMax = new Vector2(-titleInset, -titleTop);
+                Text title = titleGo.AddComponent<Text>();
+                title.font = font;
+                title.fontSize = hasFrame ? 20 : 22;
+                title.lineSpacing = 1f;
+                title.alignment = TextAnchor.MiddleCenter;
+                title.horizontalOverflow = HorizontalWrapMode.Overflow;
+                title.verticalOverflow = VerticalWrapMode.Overflow;
+                title.supportRichText = false;
+                title.color = new Color(1f, 0.88f, 0.55f, 1f);
+                title.raycastTarget = false;
+                _titleText = title;
+
+                // 內文文字（M4 調整字級／行距與內距，確保 20 行內容全在框內；文字內容不變）
                 GameObject textGo = new GameObject("XiuXianPanelText");
                 textGo.transform.SetParent(_panelGo.transform, false);
-                RectTransform trt = textGo.AddComponent<RectTransform>();
-                trt.anchorMin = new Vector2(0f, 0f);
-                trt.anchorMax = new Vector2(1f, 1f);
-                trt.offsetMin = new Vector2(34f, 28f);
-                trt.offsetMax = new Vector2(-34f, -24f);
+                RectTransform bodyRt = textGo.AddComponent<RectTransform>();
+                bodyRt.anchorMin = new Vector2(0f, 0f);
+                bodyRt.anchorMax = new Vector2(1f, 1f);
+                bodyRt.offsetMin = new Vector2(46f, hasFrame ? 48f : 28f);
+                bodyRt.offsetMax = new Vector2(-46f, -(hasFrame ? 90f : 62f));
 
                 Text text = textGo.AddComponent<Text>();
                 text.font = font;
-                text.fontSize = 24;
-                text.lineSpacing = 1.15f;
+                text.fontSize = 15;
+                text.lineSpacing = 0.86f;
                 text.alignment = TextAnchor.UpperLeft;
                 text.horizontalOverflow = HorizontalWrapMode.Wrap;
                 text.verticalOverflow = VerticalWrapMode.Overflow;
@@ -376,7 +447,8 @@ namespace XiuXianMod.Content.UI
 
                 _text = text;
                 _panelGo.SetActive(false);
-                ModClass.LogInfo("[修士面板] UI 已建立（Canvas + 自繪面板，font=" + (font == null ? "null" : font.name) + "）");
+                ModClass.LogInfo("[修士面板] UI 已建立（Canvas + 自繪面板，font=" + (font == null ? "null" : font.name) +
+                    " frame=" + (hasFrame ? "9-slice" : "fallback") + "）");
             }
             catch (Exception e)
             {

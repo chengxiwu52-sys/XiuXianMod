@@ -80,7 +80,8 @@ namespace XiuXianMod.Items
                     {
                         ModClass.LogInfo("[法器] 裝備已註冊：id=" + a.id + " type=" + a.equipment_type +
                             " attack=" + a.attack_type + " projectile=" + (string.IsNullOrEmpty(a.projectile) ? "（無）" : a.projectile) +
-                            " icon=" + (string.IsNullOrEmpty(a.path_icon) ? "（無）" : a.path_icon));
+                            " icon=" + (string.IsNullOrEmpty(a.path_icon) ? "（無）" : a.path_icon) +
+                            " 手持貼圖數=" + (a.gameplay_sprites != null ? a.gameplay_sprites.Length : 0));
                     }
                 }
                 return _assetsReady;
@@ -137,13 +138,87 @@ namespace XiuXianMod.Items
             {
                 a.base_stats = new BaseStats();
             }
-            // 美術專項 M0：飛劍先換自訂測試圖，其餘法器維持模板原版圖示（ArtAssets 找不到時退回模板圖示）。
+            // 美術專項 M4：三件法器都換自訂圖示（ArtAssets 檢查自訂圖真載得到才換；否則退回模板原版圖示）。
             if (pId == Keys.ArtifactFlyingSword)
             {
-                a.path_icon = ArtAssets.PathIcon(XiuXianConfig.ArtifactFlyingSwordIconPath, a.path_icon);
+                ApplyCustomArt(a, XiuXianConfig.ArtifactFlyingSwordIconPath);
+            }
+            else if (pId == Keys.ArtifactJadeCharm)
+            {
+                ApplyCustomArt(a, XiuXianConfig.ArtifactJadeCharmIconPath);
+            }
+            else if (pId == Keys.ArtifactStorageBag)
+            {
+                ApplyCustomArt(a, XiuXianConfig.ArtifactStorageBagIconPath);
             }
             EquipmentAsset added = AssetManager.items.add(a);
             return added ?? a;
+        }
+
+        /// <summary>
+        /// 美術專項 M4：換自訂法器圖示。除 UI 圖示 path_icon 外，還要補「手持貼圖」gameplay_sprites
+        /// （原版在 loadSprites 只替 is_pool_weapon 的武器的填 gameplay_sprites，直接 Clone 來的武器這裡是 null，
+        /// 一裝備就會在 ItemRendering.getItemMainSpriteFrame 取得空陣列而丟例外、整個渲染員錯誤畫面）。
+        /// 自訂圖存在時：手持貼圖用同一張 28×28 法器圖（不染色、不播動畫）；自訂圖不存在時：沿用模板武器圖，並確保手持貼圖非空。
+        /// </summary>
+        private static void ApplyCustomArt(EquipmentAsset a, string pIconKey)
+        {
+            string fallbackIcon = a.path_icon;
+            a.path_icon = ArtAssets.PathIcon(pIconKey, fallbackIcon);
+            Sprite icon = ArtAssets.TryCustom(pIconKey);
+            if (icon == null)
+            {
+                EnsureGameplaySprites(a);
+                return;
+            }
+            a.path_gameplay_sprite = pIconKey;
+            a.gameplay_sprites = new Sprite[] { icon };
+            a.colored = false;
+            a.animated = false;
+        }
+
+        private static void EnsureGameplaySprites(EquipmentAsset a)
+        {
+            try
+            {
+                if (a.gameplay_sprites != null && a.gameplay_sprites.Length > 0)
+                {
+                    return;
+                }
+                var list = AssetManager.items != null ? AssetManager.items.list : null;
+                if (list != null)
+                {
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        EquipmentAsset e = list[i];
+                        if (e == null || ReferenceEquals(e, a) || e.gameplay_sprites == null || e.gameplay_sprites.Length == 0)
+                        {
+                            continue;
+                        }
+                        if (e.colored || e.animated)
+                        {
+                            continue;
+                        }
+                        a.gameplay_sprites = e.gameplay_sprites;
+                        a.path_gameplay_sprite = e.path_gameplay_sprite;
+                        a.colored = false;
+                        a.animated = false;
+                        return;
+                    }
+                }
+                Sprite[] fallback = SpriteTextureLoader.getSpriteList("items/weapons/w_sword");
+                if (fallback != null && fallback.Length > 0)
+                {
+                    a.gameplay_sprites = fallback;
+                    a.path_gameplay_sprite = "items/weapons/w_sword";
+                    a.colored = false;
+                    a.animated = false;
+                }
+            }
+            catch (Exception e)
+            {
+                ModClass.LogWarning("[法器] EnsureGameplaySprites 例外（id=" + a.id + "）：" + e.Message);
+            }
         }
 
         private static EquipmentAsset FindTemplate(EquipmentType pType)

@@ -1,0 +1,21 @@
+M4 美術量產自檢報告（2026-12-29）
+========================================
+【法器 3 張 28×28】
+xxm_artifact_flying_sword（法器・飛劍）: colors=9 bbox=(3, 3, 24, 24) margins(L,R,T,B)=(3, 3, 3, 3) alpha_ok=True corners_clear=True
+  - 邊距 3–6：PASS｜色數 4–12：PASS
+xxm_artifact_jade_charm（法器・護身玉符）: colors=12 bbox=(4, 3, 22, 24) margins(L,R,T,B)=(4, 5, 3, 3) alpha_ok=True corners_clear=True
+  - 邊距 3–6：PASS｜色數 4–12：PASS
+xxm_artifact_storage_bag（法器・儲物袋）: colors=11 bbox=(5, 3, 23, 24) margins(L,R,T,B)=(5, 4, 3, 3) alpha_ok=True corners_clear=True
+  - 邊距 3–6：PASS｜色數 4–12：PASS
+
+【面板 UI 3 張】
+xxm_panel_frame.png: size=(192, 192) border(L,T,R,B)=(48, 48, 48, 48) stretch_check=PASS
+xxm_panel_header.png: size=(256, 64) border(L,T,R,B)=(40, 16, 40, 16) stretch_check=PASS
+xxm_panel_divider.png: size=(128, 8) border(L,T,R,B)=(8, 0, 8, 0) stretch_check=PASS
+
+規則核對（計劃書 v1.6 §3.3 G/H、§6 M4、§7 A1/A6）：
+- 3 張法器皆 28×28 RGBA 透明底、四角 alpha=0、α 僅 0/255、1px 外描邊 #241A14（光點為刻意無描邊靈光）：PASS
+- 色數 4–12、四邊留白 3–6px：PASS
+- frame 192×192 border 48（M1 定稿沿用）、header 256×64 border 40/16、divider 128×8 border 8/0：PASS
+- 9-slice 拉伸安全檢查（中央純色、邊帶一致）：PASS
+- sheet: 06_發佈/美術素材/美術總覽_M4_法器與面板外框.png

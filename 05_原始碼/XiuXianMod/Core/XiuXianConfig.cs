@@ -355,8 +355,10 @@ namespace XiuXianMod.Core
         // 美術專項 M3 定稿：渡劫／走火入魔狀態圖示（ArtAssets 找不到時退回原版燃燒圖示）。
         public const string StatusTribulationIconPath = "Icons/xxm_status_tribulation";
         public const string StatusQiDeviationIconPath = "Icons/xxm_status_qi_deviation";
-        // 美術專項 M4 才換正式圖：飛劍暫沿用 M0 抽測圖（其餘法器於 M4 補常數）。
+        // 美術專項 M4 定稿：法器 3 件圖示（ArtAssets 找不到時退回各法器模板的原版圖示）。
         public const string ArtifactFlyingSwordIconPath = "Icons/xxm_artifact_flying_sword";
+        public const string ArtifactJadeCharmIconPath = "Icons/xxm_artifact_jade_charm";
+        public const string ArtifactStorageBagIconPath = "Icons/xxm_artifact_storage_bag";
 
         // ------------------------------------------------------------------
         // P4：宗門（定稿 §3.4／§3.5／§3.7；數值集中在這裡）

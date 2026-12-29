@@ -19,6 +19,23 @@ namespace XiuXianMod.Core
         private static readonly HashSet<string> _warned = new HashSet<string>();
         public const string LogTag = "[美術]";
 
+        /// <summary>
+        /// 美術專項 M4／F2：自建 Canvas（ScreenSpaceOverlay、無 CanvasScaler）的 referencePixelsPerUnit 固定為 100。
+        /// 9-slice Sprite 的邊框在 UI 中會以 referencePPU / (spritePPU × pixelsPerUnitMultiplier) 縮放，
+        /// 因此 UI 貼圖的 PPU 與 Image.pixelsPerUnitMultiplier 要一併補償，讓 48px 邊框實測就是 48px。
+        /// </summary>
+        public const float UiReferencePixelsPerUnit = 100f;
+
+        /// <summary>取得讓 9-slice 邊框 1:1 顯示的 pixelsPerUnitMultiplier（sprites.json PPU=100 時為 1；NML 若仍給 PPU=1 則自動補成 100）。</summary>
+        public static float UiSliceMultiplier(Sprite pSprite)
+        {
+            if (pSprite == null || pSprite.pixelsPerUnit <= 0f)
+            {
+                return 1f;
+            }
+            return UiReferencePixelsPerUnit / pSprite.pixelsPerUnit;
+        }
+
         /// <summary>取 Sprite：先試自訂圖，失敗改試原版佔位路徑；都失敗回 null。</summary>
         public static Sprite Get(string pKey, string pFallbackVanillaPath)
         {
@@ -124,7 +141,7 @@ namespace XiuXianMod.Core
                 tex.wrapMode = TextureWrapMode.Clamp;
                 Vector4 border = BorderForKey(pKey);
                 Sprite s = Sprite.Create(tex, new Rect(0f, 0f, tex.width, tex.height), new Vector2(0.5f, 0.5f),
-                    1f, 0, SpriteMeshType.FullRect, border);
+                    PixelsPerUnitForKey(pKey), 0, SpriteMeshType.FullRect, border);
                 s.name = "xxm_spr_" + Path.GetFileNameWithoutExtension(pKey);
                 return s;
             }
@@ -140,6 +157,20 @@ namespace XiuXianMod.Core
             string root = Path.GetDirectoryName(Application.dataPath);
             return Path.Combine(Path.Combine(Path.Combine(Path.Combine(root, "Mods"), XiuXianConfig.ModName), "GameResources"),
                 pKey.Replace('/', Path.DirectorySeparatorChar) + ".png");
+        }
+
+        /// <summary>檔案備援建 Sprite 時的 pixelsPerUnit：面板 9-slice 三張用 100（與 sprites.json Specific 一致），圖示維持 1。</summary>
+        private static float PixelsPerUnitForKey(string pKey)
+        {
+            switch (pKey)
+            {
+                case XiuXianConfig.PanelFrameKey:
+                case XiuXianConfig.PanelHeaderKey:
+                case XiuXianConfig.PanelDividerKey:
+                    return UiReferencePixelsPerUnit;
+                default:
+                    return 1f;
+            }
         }
 
         /// <summary>檔案備援建 9-slice Sprite 時的 border（與 sprites.json 的 Specific 一致）。</summary>

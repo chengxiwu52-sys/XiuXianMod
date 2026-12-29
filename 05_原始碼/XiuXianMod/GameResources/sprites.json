@@ -11,7 +11,7 @@
   "Specific": [
     {
       "Path": "xxm_panel_frame.png",
-      "PixelsPerUnit": 1,
+      "PixelsPerUnit": 100,
       "PivotX": 0.5,
       "PivotY": 0.5,
       "BorderL": 48,
@@ -21,7 +21,7 @@
     },
     {
       "Path": "xxm_panel_header.png",
-      "PixelsPerUnit": 1,
+      "PixelsPerUnit": 100,
       "PivotX": 0.5,
       "PivotY": 0.5,
       "BorderL": 40,
@@ -31,7 +31,7 @@
     },
     {
       "Path": "xxm_panel_divider.png",
-      "PixelsPerUnit": 1,
+      "PixelsPerUnit": 100,
       "PivotX": 0.5,
       "PivotY": 0.5,
       "BorderL": 8,
